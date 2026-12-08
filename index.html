@@ -1,11 +1,2048 @@
-<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711"><title>Vitaj | WayGo</title><style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');:root{color-scheme:dark;--bg:#090711;--card:#151022;--edge:#30233f;--muted:#a99eb9;--pink:#f18aff;--purple:#9c63ff;--white:#faf6ff}*{box-sizing:border-box}body{margin:0;color:var(--white);background:radial-gradient(ellipse at 90% -5%,#48216a65,transparent 35%),radial-gradient(ellipse at -30% 70%,#25115b40,transparent 50%),var(--bg);font:15px/1.5 'DM Sans',system-ui,sans-serif;min-height:100dvh}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.shell{max-width:1150px;margin:auto;padding:0 24px 110px}.nav{height:77px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:15px}.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px}.logo i{font-style:normal;color:var(--pink)}.links{display:flex;gap:19px;align-items:center}.links a{color:#d2c4df;font-weight:700;font-size:13px}.links a:hover{color:white}.pill{padding:8px 13px;border-radius:99px;border:1px solid #ffffff20;background:#ffffff0b;font-size:12px;font-weight:700}.vip{background:linear-gradient(110deg,#ffba6b,#ee86f4);color:#1d0c23;border:0}.hero{padding:70px 0 34px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#d0a6ff;text-transform:uppercase}.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:-4px;margin:18px 0;max-width:840px}.grad{background:linear-gradient(100deg,#e5b5ff,#ae75ff,#fa91d6);background-clip:text;color:transparent}.sub{color:#b7aac8;font-size:17px;max-width:620px}.btn{border:0;border-radius:15px;padding:14px 21px;font-weight:800;background:linear-gradient(110deg,#a66aff,#eb85ed);color:#160b22;display:inline-flex;align-items:center;justify-content:center;gap:9px}.btn.alt{background:#241832;border:1px solid #58406c;color:white}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{border:1px solid var(--edge);border-radius:24px;background:linear-gradient(140deg,#1e1530,#100d1b);padding:24px;box-shadow:0 12px 45px #0002}.card h3{font-size:21px;margin:10px 0}.card p,.muted{color:var(--muted)}.icon{font-size:32px}.big{font-size:40px;font-weight:800;letter-spacing:-2px}.section{margin:42px 0 20px}.section h2{font-size:29px;letter-spacing:-1px}.field{display:block;width:100%;background:#0d0a16;border:1px solid #4a355c;border-radius:14px;color:white;padding:14px 16px;outline:none;margin:9px 0 15px}.field:focus{border-color:#c38aff}.small{font-size:12px;color:#a99eb9}.notice{padding:13px 16px;border:1px solid #73598c;background:#39234a55;border-radius:15px;color:#dec8f6;margin:14px 0}.bottom{display:none}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.hide{display:none!important}@media(max-width:700px){.shell{padding:0 16px 100px}.nav{height:65px}.links{display:none}.hero{padding:48px 0 22px}.hero h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#130e20f4;backdrop-filter:blur(18px);border-top:1px solid #3c2851;padding:12px 5px max(12px,env(safe-area-inset-bottom));justify-content:space-around;z-index:80}.bottom a{font-size:11px;text-align:center;color:#d6c3e5}.bottom b{display:block;font-size:20px}.card{padding:19px}} </style><script defer src="icons.js"></script><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="experience.css"></head><body><div class="shell"><header class="nav"><a class="logo" href="home.html">way<i>go.</i></a><nav class="links"><a href="home.html">Domov</a><a href="feed.html">Učiť sa</a><a href="social.html">Skupiny</a><a href="account.html">Profil</a><a href="vip.html">VIP ✦</a><a href="admin.html">Admin</a></nav><span class="pill" id="navxp">[[wg:zap]] 0 XP</span></header><div class="hero"><h1>Vitaj vo <span class="grad">WayGo.</span></h1><a class="btn" href="signup.html">Začať zadarmo [[wg:arrow-up-right]]</a> <a class="btn alt" href="login.html">Prihlásiť sa</a></div></div><nav class="bottom"><a href="home.html"><b>[[wg:home]]</b>Domov</a><a href="feed.html"><b>[[wg:book-open]]</b>Feed</a><a href="social.html"><b>[[wg:users]]</b>Skupiny</a><a href="vip.html"><b>[[wg:sparkles]]</b>VIP</a><a href="account.html"><b>[[wg:user]]</b>Profil</a></nav><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script>
-const WG=window.WAYGO_CONFIG||{};const connected=!!(WG.supabaseUrl&&WG.supabaseAnonKey&&window.supabase);const db=connected?window.supabase.createClient(WG.supabaseUrl,WG.supabaseAnonKey):null;
-const demo=()=>JSON.parse(localStorage.getItem('waygo_demo')||'{"xp":0,"awards":{},"views":{},"name":"Študent"}');const saveDemo=d=>localStorage.setItem('waygo_demo',JSON.stringify(d));
-const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function user(){if(!db)return null;const {data}=await db.auth.getUser();return data.user}
-async function profile(){let u=await user();if(!u)return null;let {data}=await db.from('profiles').select('*').eq('id',u.id).maybeSingle();return data}
-async function vip(){let p=await profile();return p?.vip_until&&new Date(p.vip_until)>new Date()}
-async function totalXp(){if(!db)return demo().xp;let u=await user();if(!u)return 0;let {data}=await db.from('quiz_awards').select('xp').eq('user_id',u.id);return(data||[]).reduce((s,x)=>s+x.xp,0)}
-async function refreshNav(){let e=document.getElementById('navxp');if(e)e.textContent='[[wg:zap]] '+await totalXp()+' XP'}refreshNav();
-function check(r){if(r.error)throw Error(r.error.message);return r.data}
-</script><script>/* Landing page with clear entry points */</script><script src="polish.js" defer></script><script defer src="experience.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<header class="top-navbar">
+    <h2>WayGo</h2>
+
+    <nav>
+        <a href="#domov">Domov</a>
+        <a href="#sluzby">Služby</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <button class="menu-btn">☰</button>
+</header>
+<div class="swipe-hint" id="swipeHint">
+    <svg viewBox="0 0 40 40">
+        <path d="M7 14 L20 27 L33 14"
+              fill="none"
+              stroke="white"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+    </svg>
+
+    <span>SWIPE</span>
+</div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WayGo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            background: #111c33;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #38bdf8;
+            color: #0f172a;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        .services {
+    height: 100vh;
+    min-height: 100vh;
+    padding: 100px 8% 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #10264b,
+        #080d1a 75%
+    );
+}
+
+.services-title {
+    color: #00d9ff;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(0,217,255,0.5);
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.card {
+    flex: 1;
+    height: 65vh;
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        #163b70,
+        #10294f,
+        #0c1e3d
+    );
+
+    border: 1px solid rgba(56,189,248,0.5);
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    box-shadow:
+        0 10px 35px rgba(0,80,180,0.2),
+        inset 0 0 25px rgba(56,189,248,0.08);
+
+    transition: 0.4s;
+}
+.card i {
+    font-size: 95px;
+    color: #000000;
+
+    -webkit-text-stroke: 2px #38bdf8;
+
+    filter: drop-shadow(0 0 8px rgba(56,189,248,0.25));
+
+    transition: 0.4s;
+}
+.card:hover i {
+    transform: scale(1.15);
+    color: #000000;
+    -webkit-text-stroke: 2px #38bdf8;
+}
+.card h3 {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: #263b57;
+    border-color: #38bdf8;
+    box-shadow: 0 15px 40px rgba(56,189,248,0.15);
+}
+@media(max-width: 700px) {
+    .services {
+        padding: 90px 15px 20px;
+    }
+
+    .cards {
+        gap: 10px;
+    }
+
+    .card {
+        height: 55vh;
+        border-radius: 12px;
+        gap: 15px;
+    }
+
+    .card i {
+        font-size: 30px;
+    }
+
+    .card h3 {
+        font-size: 11px;
+    }
+}
+        footer {
+            background: #111c33;
+            padding: 25px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+        html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-y: scroll;
+}
+
+section {
+    height: 100vh;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index: 9999;
+}
+
+.top-navbar h2 {
+    color: #38bdf8;
+}
+
+.top-navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.top-navbar nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.top-navbar nav a:hover {
+    color: #38bdf8;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+/* Mobil */
+@media(max-width: 600px) {
+    .top-navbar {
+        padding: 0 20px;
+    }
+
+    .top-navbar nav {
+        gap: 12px;
+    }
+
+    .top-navbar nav a {
+        font-size: 12px;
+    }
+}
+.swipe-hint {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+
+    color: white;
+    opacity: 0.5;
+    pointer-events: none;
+
+    animation: swipeFade 4s forwards;
+}
+
+.swipe-hint svg {
+    width: 48px;
+    height: 48px;
+    animation: swipeMove 1.2s infinite ease-in-out;
+}
+
+.swipe-hint span {
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+
+@keyframes swipeMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+@keyframes swipeFade {
+    0%, 70% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+
+.flip-container {
+    perspective: 1000px;
+}
+
+.flip-word {
+    font-size: clamp(55px, 10vw, 120px);
+    font-weight: 900;
+    color: #38bdf8;
+    letter-spacing: 8px;
+
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease, opacity 0.7s ease;
+    text-shadow: 0 10px 30px rgba(56,189,248,0.3);
+}
+
+.flip-word.flip {
+    transform: rotateX(90deg);
+    opacity: 0;
+}
+
+/* ===== WAYGO FUTURISTIC DESIGN ===== */
+
+:root {
+    --bg: #080d1a;
+    --card: #101e38;
+    --blue: #00d9ff;
+    --electric: #1769ff;
+    --white: #f0f8ff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.top-navbar {
+    background: rgba(8, 13, 26, 0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,217,255,0.2);
+    box-shadow: 0 5px 30px rgba(0,100,255,0.08);
+}
+
+.top-navbar h2 {
+    color: var(--blue);
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(0,217,255,0.5);
+}
+
+.top-navbar nav a {
+    color: #dceeff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.top-navbar nav a:hover {
+    color: var(--blue);
+    text-shadow: 0 0 12px var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    background: var(--bg);
+    position: relative;
+}
+
+.flip-word {
+    color: var(--blue);
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-shadow:
+        0 0 10px rgba(0,217,255,0.8),
+        0 0 35px rgba(0,100,255,0.5);
+}
+
+/* SERVICES */
+
+.services {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #10264b 0%,
+            #080d1a 75%
+        );
+}
+
+/* CARDS */
+
+.card {
+    background: linear-gradient(
+        145deg,
+        #142e55,
+        #0d1b35,
+        #101e38
+    );
+
+    border: 1px solid rgba(0,217,255,0.35);
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 40px rgba(0,80,255,0.15),
+        inset 0 0 30px rgba(0,217,255,0.04);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: 0.4s ease;
+}
+
+/* SVETELNÝ EFEKT */
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,217,255,0.12),
+        transparent
+    );
+
+    transition: 0.7s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.02);
+
+    border-color: var(--blue);
+
+    box-shadow:
+        0 15px 50px rgba(0,150,255,0.3),
+        0 0 20px rgba(0,217,255,0.15);
+}
+
+/* IKONKY */
+
+.card i {
+    font-size: 95px;
+    color: #000000;
+    -webkit-text-stroke: 2px var(--blue);
+
+    filter: drop-shadow(0 0 12px rgba(0,217,255,0.4));
+
+    transition: 0.4s;
+}
+
+.card:hover i {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 20px var(--blue));
+}
+
+/* NADPISY */
+
+.card h3 {
+    color: var(--white);
+    font-size: 19px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(0,217,255,0.3);
+}
+
+/* SWIPE */
+
+.swipe-hint {
+    color: var(--blue);
+}
+
+.swipe-hint svg {
+    filter: drop-shadow(0 0 8px var(--blue));
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .card i {
+        font-size: 35px;
+    }
+
+    .card h3 {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+}
+.services-title {
+    color: #00d9ff;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 35px;
+
+    text-shadow: 0 0 20px rgba(0,217,255,0.5);
+}
+
+/* ===== 3D FLIP CARDS ===== */
+
+.cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    perspective: 1200px;
+}
+
+.flip-card {
+    flex: 1;
+    height: 60vh;
+    min-width: 0;
+    cursor: pointer;
+    perspective: 1200px;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+/* OTOČENIE PRI HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+    .flip-card:hover .flip-inner {
+        transform: rotateY(180deg);
+    }
+}
+
+/* OTOČENIE PRI KLIKNUTÍ */
+
+.flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* PREDNÁ A ZADNÁ STRANA */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border-radius: 22px;
+    border: 1px solid rgba(0,217,255,0.5);
+
+    background: linear-gradient(
+        145deg,
+        #163b70,
+        #0d1b35,
+        #101e38
+    );
+
+    box-shadow:
+        0 10px 40px rgba(0,80,255,0.2),
+        inset 0 0 30px rgba(0,217,255,0.06);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* PREDNÁ STRANA */
+
+.card-front i {
+    font-size: clamp(50px, 6vw, 100px);
+    color: #000;
+    -webkit-text-stroke: 2px #00d9ff;
+
+    filter: drop-shadow(0 0 12px rgba(0,217,255,0.5));
+    margin-bottom: 30px;
+}
+
+.card-front h3 {
+    color: white;
+    font-size: clamp(13px, 1.5vw, 20px);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.card-front span {
+    color: #00d9ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+/* ZADNÁ STRANA */
+
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(
+        145deg,
+        #102d59,
+        #081426
+    );
+
+    border-color: #00d9ff;
+    box-shadow: 0 0 30px rgba(0,217,255,0.2);
+}
+
+.card-back h3 {
+    color: #00d9ff;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.card-line {
+    width: 55px;
+    height: 3px;
+    background: #00d9ff;
+    box-shadow: 0 0 12px #00d9ff;
+    margin-bottom: 20px;
+}
+
+.card-back p {
+    color: #e5f5ff;
+    font-size: 15px;
+    margin: 8px 0;
+    text-align: center;
+}
+
+.card-back span {
+    color: #00d9ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* MOBIL */
+
+@media(max-width: 700px) {
+
+    .cards {
+        gap: 10px;
+    }
+
+    .flip-card {
+        height: 48vh;
+    }
+
+    .card-front,
+    .card-back {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .card-front i {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .card-front h3 {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .card-front span {
+        font-size: 8px;
+        margin-top: 20px;
+    }
+
+    .card-back h3 {
+        font-size: 12px;
+    }
+
+    .card-back p {
+        font-size: 10px;
+        margin: 6px 0;
+    }
+
+    .card-back span {
+        font-size: 9px;
+        margin-top: 12px;
+    }
+}
+
+/* ===== ENERGY ORB SECTION ===== */
+
+.offer-section {
+    height: 100vh;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #10264b,
+            #080d1a 75%
+        );
+}
+
+.offer-title {
+    position: relative;
+    z-index: 5;
+
+    color: #00d9ff;
+    font-size: clamp(25px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+
+    text-shadow:
+        0 0 15px #00d9ff,
+        0 0 35px rgba(0,217,255,0.5);
+
+    margin-bottom: 15px;
+}
+
+/* ENERGY BALL */
+
+.energy-container {
+    width: 350px;
+    height: 350px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 1000px;
+}
+
+.energy-orb {
+    position: relative;
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #00eaff 10%,
+            #1769ff 30%,
+            #07152f 65%,
+            transparent 75%
+        );
+
+    box-shadow:
+        0 0 25px #00d9ff,
+        0 0 60px #1769ff,
+        0 0 120px rgba(0,217,255,0.7),
+        inset 0 0 35px #00d9ff;
+
+    animation: orbFloat 4s ease-in-out infinite,
+               orbPulse 3s ease-in-out infinite;
+}
+
+/* JADRO */
+
+.orb-core {
+    position: absolute;
+    inset: 25%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        white,
+        #00d9ff 35%,
+        #1769ff 75%,
+        transparent
+    );
+
+    filter: blur(12px);
+
+    animation: coreEnergy 2s infinite alternate;
+}
+
+/* ENERGETICKÉ KRUHY */
+
+.orb-ring {
+    position: absolute;
+    inset: -15px;
+
+    border: 2px solid rgba(0,217,255,0.8);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px #00d9ff,
+        inset 0 0 15px #00d9ff;
+}
+
+.ring-one {
+    animation: rotateRing 5s linear infinite;
+    transform: rotateX(65deg);
+}
+
+.ring-two {
+    inset: -25px;
+    border-color: rgba(23,105,255,0.8);
+    animation: rotateRing 7s linear infinite reverse;
+    transform: rotateY(65deg);
+}
+
+.ring-three {
+    inset: -35px;
+    border-color: rgba(0,217,255,0.4);
+    animation: rotateRing 9s linear infinite;
+    transform: rotateX(45deg) rotateY(45deg);
+}
+
+/* ŽIARA */
+
+.orb-glow {
+    position: absolute;
+    inset: -80px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(0,217,255,0.2),
+        transparent 70%
+    );
+
+    z-index: -1;
+    animation: glowPulse 3s infinite alternate;
+}
+
+/* TEXT */
+
+.offer-text {
+    color: #cceeff;
+    font-size: 17px;
+    text-align: center;
+    max-width: 550px;
+    line-height: 1.7;
+    padding: 20px;
+}
+
+/* ANIMÁCIE */
+
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(8deg);
+    }
+}
+
+@keyframes orbPulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes coreEnergy {
+    from {
+        transform: scale(0.8);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg) rotateX(65deg);
+    }
+    to {
+        transform: rotate(360deg) rotateX(65deg);
+    }
+}
+
+@keyframes glowPulse {
+    from {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* MOBIL */
+
+@media(max-width: 600px) {
+    .energy-container {
+        transform: scale(0.8);
+    }
+
+    .offer-title {
+        letter-spacing: 2px;
+        padding: 0 15px;
+    }
+
+    .offer-text {
+        font-size: 14px;
+    }
+}
+
+/* ===== POHYBLIVÉ KRUHY SO ŠTVORČEKMI ===== */
+
+.orb-ring {
+    position: absolute;
+    border: 2px solid rgba(0,217,255,0.65);
+    border-radius: 50%;
+    transform-origin: center;
+}
+
+/* PRVÝ KRUH */
+
+.ring-one {
+    inset: -15px;
+    animation: orbitOne 5s linear infinite;
+}
+
+/* DRUHÝ KRUH */
+
+.ring-two {
+    inset: -25px;
+    border-color: rgba(23,105,255,0.8);
+    animation: orbitTwo 7s linear infinite;
+}
+
+/* TRETÍ KRUH */
+
+.ring-three {
+    inset: -35px;
+    border-color: rgba(0,217,255,0.5);
+    animation: orbitThree 9s linear infinite;
+}
+
+/* ZAOBLENÉ ŠTVORČEKY */
+
+.orb-square {
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    top: 50%;
+    right: -9px;
+
+    transform: translateY(-50%) rotate(45deg);
+
+    border-radius: 5px;
+
+    background: #00eaff;
+    border: 2px solid white;
+
+    box-shadow:
+        0 0 10px #00d9ff,
+        0 0 25px #00d9ff,
+        0 0 40px rgba(0,217,255,0.8);
+}
+
+/* FARBY ŠTVORČEKOV */
+
+.ring-two .orb-square {
+    background: #1769ff;
+    box-shadow:
+        0 0 10px #1769ff,
+        0 0 30px #1769ff;
+}
+
+.ring-three .orb-square {
+    background: white;
+    box-shadow:
+        0 0 12px white,
+        0 0 30px #00d9ff;
+}
+
+/* ANIMÁCIE */
+
+@keyframes orbitOne {
+    from {
+        transform: rotate(0deg) rotateX(65deg);
+    }
+    to {
+        transform: rotate(360deg) rotateX(65deg);
+    }
+}
+
+@keyframes orbitTwo {
+    from {
+        transform: rotate(0deg) rotateY(65deg);
+    }
+    to {
+        transform: rotate(-360deg) rotateY(65deg);
+    }
+}
+
+@keyframes orbitThree {
+    from {
+        transform: rotate(0deg) rotateX(45deg) rotateY(45deg);
+    }
+    to {
+        transform: rotate(360deg) rotateX(45deg) rotateY(45deg);
+    }
+}
+
+/* ===== 3D PLANÉTA ZEM ===== */
+
+#earth-container {
+    width: 100%;
+    height: 430px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+}
+
+#earth-container:active {
+    cursor: grabbing;
+}
+
+#earth-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.benefit-info {
+    min-height: 100px;
+    text-align: center;
+    padding: 10px 20px;
+    max-width: 500px;
+}
+
+.benefit-info h3 {
+    color: #00d9ff;
+    font-size: 23px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+.benefit-info p {
+    color: #cceeff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media(max-width: 600px) {
+    #earth-container {
+        height: 330px;
+    }
+
+    .benefit-info h3 {
+        font-size: 18px;
+    }
+
+    .benefit-info p {
+        font-size: 13px;
+    }
+}
+     .hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 7, 17, 0.65);
+    z-index: 1;
+}
+
+.flip-container {
+    position: relative;
+    z-index: 2;
+}
+    </style>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <section class="hero" id="domov">
+
+    <!-- VIDEO NA POZADÍ -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <!-- TMAVÁ VRSTVA NAD VIDEOM -->
+    <div class="video-overlay"></div>
+
+    <!-- TEXT V POPREDÍ -->
+    <div class="flip-container">
+        <div class="flip-word" id="flipWord">
+            SCROLLUJ
+        </div>
+    </div>
+
+</section>
+    <section class="services" id="sluzby">
+<h2 class="services-title">NAUČ SA:</h2>
+    
+<div class="cards">
+
+    <!-- MATURITA -->
+    <div class="flip-card" onclick="flipCard(this)">
+
+        <div class="flip-inner">
+
+            <div class="card-front">
+                <i class="fa-solid fa-award"></i>
+                <h3>MATURITA</h3>
+                <span>POZRI TÉMY ↓</span>
+            </div>
+
+            <div class="card-back">
+                <h3>MATURITA</h3>
+                <div class="card-line"></div>
+                <p>Slovenský jazyk</p>
+                <p>Anglický jazyk</p>
+                <p>Matematika</p>
+                <p>Dejepis</p>
+                <p>Biológia</p>
+                <span>↩ SPÄŤ</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- MEDICÍNA -->
+    <div class="flip-card" onclick="flipCard(this)">
+
+        <div class="flip-inner">
+
+            <div class="card-front">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h3>PRIJÍMAČKY<br>NA MEDICÍNU</h3>
+                <span>POZRI TÉMY ↓</span>
+            </div>
+
+            <div class="card-back">
+                <h3>MEDICÍNA</h3>
+                <div class="card-line"></div>
+                <p>Biológia</p>
+                <p>Chémia</p>
+                <p>Anatómia</p>
+                <p>Genetika</p>
+                <p>Modelové otázky</p>
+                <span>↩ SPÄŤ</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- VYSOKÁ ŠKOLA -->
+    <div class="flip-card" onclick="flipCard(this)">
+
+        <div class="flip-inner">
+
+            <div class="card-front">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>VYSOKÁ ŠKOLA</h3>
+                <span>POZRI TÉMY ↓</span>
+            </div>
+
+            <div class="card-back">
+                <h3>VYSOKÁ ŠKOLA</h3>
+                <div class="card-line"></div>
+                <p>Prijímacie skúšky</p>
+                <p>Odborné predmety</p>
+                <p>Prípravné testy</p>
+                <p>Študijné materiály</p>
+                <p>Modelové otázky</p>
+                <span>↩ SPÄŤ</span>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+    </div>
+
+</section>
+
+
+<section class="offer-section" id="ponuka">
+
+    <h2 class="offer-title">
+        ČO VŠETKO TI PONÚKAME?
+    </h2>
+
+    <div id="earth-container"></div>
+
+    <div class="benefit-info" id="benefitInfo">
+        <h3 id="benefitTitle">OBJAVUJ WAYGO</h3>
+        <p id="benefitDescription">
+            Klikni na štvorček na zemeguli a objav naše výhody.
+        </p>
+    </div>
+
+</section>
+
+    <footer id="kontakt">
+        <p>© 2026 Moja webová stránka | Všetky práva vyhradené</p>
+    </footer>
+
+</body>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+}
+</script>
+ 
+<script type="module">
+import * as THREE from 'three';
+
+// ==========================================
+// WAYGO - 3D ENERGY ORB
+// ==========================================
+
+const container = document.getElementById('earth-container');
+
+if (!container) {
+    console.error('Chýba #earth-container');
+} else {
+
+// SCÉNA
+const scene = new THREE.Scene();
+
+// KAMERA
+const camera = new THREE.PerspectiveCamera(
+    45,
+    1,
+    0.1,
+    100
+);
+
+camera.position.set(0, 0, 4.2);
+
+// RENDERER
+const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+});
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, 2)
+);
+
+renderer.setSize(
+    container.clientWidth || 350,
+    container.clientHeight || 430
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+container.innerHTML = '';
+container.appendChild(renderer.domElement);
+
+// ==========================================
+// HLAVNÁ SKUPINA
+// ==========================================
+
+const earthGroup = new THREE.Group();
+scene.add(earthGroup);
+
+// SVETLÁ
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const light = new THREE.PointLight(0x00dfff, 4, 10);
+light.position.set(2, 2, 3);
+scene.add(light);
+
+// ==========================================
+// ENERGETICKÁ GUĽA
+// ==========================================
+
+const energyGroup = new THREE.Group();
+earthGroup.add(energyGroup);
+
+// JADRO
+const core = new THREE.Mesh(
+    new THREE.SphereGeometry(0.65, 64, 64),
+    new THREE.MeshBasicMaterial({
+        color: 0x008cff,
+        transparent: true,
+        opacity: 0.3
+    })
+);
+
+energyGroup.add(core);
+
+// VNÚTORNÉ JADRO
+const innerCore = new THREE.Mesh(
+    new THREE.SphereGeometry(0.42, 64, 64),
+    new THREE.MeshBasicMaterial({
+        color: 0x00dfff,
+        transparent: true,
+        opacity: 0.35
+    })
+);
+
+energyGroup.add(innerCore);
+
+// BIELE ENERGETICKÉ JADRO
+const whiteCore = new THREE.Mesh(
+    new THREE.SphereGeometry(0.2, 48, 48),
+    new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.55
+    })
+);
+
+energyGroup.add(whiteCore);
+
+// VONKAJŠIA AURA
+const aura = new THREE.Mesh(
+    new THREE.SphereGeometry(1.05, 64, 64),
+    new THREE.MeshBasicMaterial({
+        color: 0x008cff,
+        transparent: true,
+        opacity: 0.16,
+        side: THREE.BackSide,
+        depthWrite: false
+    })
+);
+
+energyGroup.add(aura);
+
+// ==========================================
+// CHAOTICKÉ ENERGETICKÉ VLÁKNA
+// ==========================================
+
+const energyLines = [];
+
+for (let i = 0; i < 36; i++) {
+
+    const points = [];
+
+    const angle = Math.random() * Math.PI * 2;
+    const elevation = Math.random() * Math.PI;
+
+    for (let j = 0; j < 100; j++) {
+
+        const t = j / 99;
+
+        const radius =
+            0.62 +
+            Math.sin(t * 22 + i) * 0.12 +
+            Math.sin(t * 45 + i * 2) * 0.045;
+
+        const a =
+            angle +
+            t * 7 +
+            Math.sin(t * 15 + i) * 0.35;
+
+        const x =
+            radius * Math.cos(a) * Math.sin(elevation);
+
+        const y =
+            radius * Math.sin(a) * Math.sin(elevation);
+
+        const z =
+            radius * Math.cos(elevation);
+
+        points.push(new THREE.Vector3(x, y, z));
+    }
+
+    const geometry = new THREE.BufferGeometry()
+        .setFromPoints(points);
+
+    const material = new THREE.LineBasicMaterial({
+        color: i % 4 === 0 ? 0xffffff : 0x00eaff,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    const line = new THREE.Line(geometry, material);
+
+    energyGroup.add(line);
+
+    energyLines.push(line);
+}
+
+// ==========================================
+// ENERGETICKÉ ČIASTOČKY
+// ==========================================
+
+const particleCount = 1000;
+
+const particlePositions = new Float32Array(
+    particleCount * 3
+);
+
+for (let i = 0; i < particleCount; i++) {
+
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+
+    const radius = 0.72 + Math.random() * 0.48;
+
+    particlePositions[i * 3] =
+        radius * Math.sin(phi) * Math.cos(theta);
+
+    particlePositions[i * 3 + 1] =
+        radius * Math.sin(phi) * Math.sin(theta);
+
+    particlePositions[i * 3 + 2] =
+        radius * Math.cos(phi);
+}
+
+const particleGeometry = new THREE.BufferGeometry();
+
+particleGeometry.setAttribute(
+    'position',
+    new THREE.BufferAttribute(particlePositions, 3)
+);
+
+const particleMaterial = new THREE.PointsMaterial({
+    color: 0x66eeff,
+    size: 0.018,
+    transparent: true,
+    opacity: 0.9,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+});
+
+const particles = new THREE.Points(
+    particleGeometry,
+    particleMaterial
+);
+
+energyGroup.add(particles);
+  
+// ==========================================
+// VÝHODY WAYGO
+// ==========================================
+
+const benefits = [
+    {
+        title: 'ŠTUDIJNÉ MATERIÁLY',
+        description: 'Všetky študijné materiály nájdeš na jednom mieste.',
+        color: '#00d9ff',
+        lat: 20,
+        lon: 30,
+        tilt: -12
+    },
+    {
+        title: 'TESTY A KVÍZY',
+        description: 'Over si svoje vedomosti pomocou testov a kvízov.',
+        color: '#ff3030',
+        lat: 40,
+        lon: 120,
+        tilt: 15
+    },
+    {
+        title: 'MATURITA',
+        description: 'Priprav sa na maturitu jednoducho a efektívne.',
+        color: '#a855f7',
+        lat: -15,
+        lon: 90,
+        tilt: -8
+    },
+    {
+        title: 'UČENIE KDEKOĽVEK',
+        description: 'Uč sa kedykoľvek a kdekoľvek.',
+        color: '#00ffae',
+        lat: 5,
+        lon: -100,
+        tilt: 10
+    },
+    {
+        title: 'RÝCHLE OPAKOVANIE',
+        description: 'Opakuj si učivo rýchlo a jednoducho.',
+        color: '#ffb020',
+        lat: -40,
+        lon: -40,
+        tilt: -15
+    },
+    {
+        title: 'LEPŠIE VÝSLEDKY',
+        description: 'Priprav sa na úspech s WayGo.',
+        color: '#ff55c8',
+        lat: -35,
+        lon: 155,
+        tilt: 12
+    }
+];
+
+// ==========================================
+// VYTVORENIE OBDĹŽNIKOV
+// ==========================================
+
+const markers = [];
+
+function createMarker(benefit) {
+
+    const group = new THREE.Group();
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 192;
+
+    const ctx = canvas.getContext('2d');
+
+    // ČIERNE POZADIE
+    ctx.fillStyle = '#000000';
+
+    ctx.beginPath();
+    ctx.roundRect(5, 5, 502, 182, 25);
+    ctx.fill();
+
+    // MODRÝ OBRYS
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = '#00d9ff';
+
+    ctx.beginPath();
+    ctx.roundRect(5, 5, 502, 182, 25);
+    ctx.stroke();
+// TEXT V OBDĹŽNIKU
+ctx.fillStyle = '#ffffff';
+ctx.font = 'bold 28px Arial';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+
+ctx.fillText(
+    benefit.title,
+    256,
+    96
+);
+    // TEXTÚRA
+    const texture = new THREE.CanvasTexture(canvas);
+
+    const material = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        side: THREE.DoubleSide
+    });
+
+    const geometry = new THREE.PlaneGeometry(0.55, 0.21);
+
+    const rectangle = new THREE.Mesh(geometry, material);
+
+    group.add(rectangle);
+
+    const lat = THREE.MathUtils.degToRad(benefit.lat);
+    const lon = THREE.MathUtils.degToRad(benefit.lon);
+
+    const radius = 1.55;
+
+    group.position.set(
+        -radius * Math.cos(lat) * Math.sin(lon),
+        radius * Math.sin(lat),
+        radius * Math.cos(lat) * Math.cos(lon)
+    );
+
+    group.userData.benefit = benefit;
+
+    earthGroup.add(group);
+    markers.push(group);
+}
+
+benefits.forEach(createMarker);
+
+// ==========================================
+// ANIMÁCIA OBDĹŽNIKOV
+// ==========================================
+
+let activeMarker = 0;
+let markerTimer = 0;
+
+const markerDuration = 5;
+
+function updateMarkers(delta) {
+
+    markerTimer += delta;
+
+    if (markerTimer >= markerDuration) {
+        markerTimer -= markerDuration;
+
+        activeMarker = (activeMarker + 1) % markers.length;
+    }
+
+    const progress = markerTimer / markerDuration;
+
+    // Obdĺžnik sa objaví, zostane a zmizne
+    let animationProgress;
+
+    if (progress < 0.2) {
+        animationProgress = progress / 0.2;
+    } else if (progress > 0.8) {
+        animationProgress = (1 - progress) / 0.2;
+    } else {
+        animationProgress = 1;
+    }
+
+    // Plynulá animácia
+    animationProgress = THREE.MathUtils.clamp(
+        animationProgress, 0, 1
+    );
+
+    animationProgress =
+        animationProgress * animationProgress *
+        (3 - 2 * animationProgress);
+
+    markers.forEach((marker, index) => {
+
+        const isActive = index === activeMarker;
+
+        const benefit = marker.userData.benefit;
+
+        const lat = THREE.MathUtils.degToRad(benefit.lat);
+        const lon = THREE.MathUtils.degToRad(benefit.lon);
+
+        const radius = 1.55;
+
+        marker.position.set(
+            -radius * Math.cos(lat) * Math.sin(lon),
+            radius * Math.sin(lat),
+            radius * Math.cos(lat) * Math.cos(lon)
+        );
+
+        const worldPosition = new THREE.Vector3();
+
+        marker.getWorldPosition(worldPosition);
+
+        const visibility = worldPosition.normalize().dot(
+            camera.position.clone().normalize()
+        );
+
+        const frontVisibility = THREE.MathUtils.clamp(
+            (visibility + 0.15) / 0.85,
+            0, 1
+        );
+
+        const scale = isActive
+            ? animationProgress * frontVisibility
+            : 0.001;
+
+        marker.scale.setScalar(Math.max(scale, 0.001));
+
+        marker.quaternion.copy(
+            camera.quaternion
+        );
+    });
+}
+
+// ==========================================
+// AUTOMATICKÁ ZMENA FARIEB
+// ==========================================
+
+let currentColor = new THREE.Color('#00d9ff');
+let targetColor = new THREE.Color('#00d9ff');
+
+let currentBackground = new THREE.Color('#080d1a');
+let targetBackground = new THREE.Color('#080d1a');
+
+function updateColors(delta) {
+
+    const progress = markerTimer / markerDuration;
+
+    const benefit = benefits[activeMarker];
+
+    // Prvá časť intervalu: nová farba
+    // Posledná časť: návrat na modrú
+
+    const returningToBlue = progress > 0.75;
+
+    if (returningToBlue) {
+        targetColor.set('#00d9ff');
+        targetBackground.set('#080d1a');
+    } else {
+        targetColor.set(benefit.color);
+        targetBackground.set(benefit.color);
+    }
+
+    const smoothSpeed = 1 - Math.exp(-3 * delta);
+
+    currentColor.lerp(targetColor, smoothSpeed);
+
+    currentBackground.lerp(
+        targetBackground,
+        smoothSpeed
+    );
+
+    // GUĽA
+    core.material.color.copy(currentColor);
+    innerCore.material.color.copy(currentColor);
+    aura.material.color.copy(currentColor);
+
+    light.color.copy(currentColor);
+
+    energyLines.forEach(line => {
+        line.material.color.copy(currentColor);
+    });
+
+    particles.material.color.copy(currentColor);
+
+    // POZADIE
+    document.querySelector('.offer-section').style.background =
+        `radial-gradient(
+            ellipse at center,
+            ${currentBackground.getStyle()}55,
+            #080d1a 75%
+        )`;
+
+    // TEXT POD GUĽOU
+    const title = document.getElementById('benefitTitle');
+    const description = document.getElementById('benefitDescription');
+
+    title.textContent = benefit.title;
+    description.textContent = benefit.description;
+
+    title.style.color = benefit.color;
+}
+
+// ==========================================
+// KLIKNUTIE NA OBDĹŽNIK
+// ==========================================
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+function onEarthClick(event) {
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    mouse.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    mouse.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+
+    const intersections = raycaster.intersectObjects(
+        markers,
+        true
+    );
+
+    for (const hit of intersections) {
+
+        let object = hit.object;
+
+        while (object && !object.userData.benefit) {
+            object = object.parent;
+        }
+
+        if (object && object.userData.benefit) {
+
+            const benefit = object.userData.benefit;
+
+            document.getElementById('benefitTitle').textContent =
+                benefit.title;
+
+            document.getElementById('benefitDescription').textContent =
+                benefit.description;
+
+            targetColor.set(benefit.color);
+            targetBackground.set(benefit.color);
+
+            break;
+        }
+    }
+}
+
+// ==========================================
+// MYŠ A DOTYK
+// ==========================================
+
+let isDragging = false;
+let previousX = 0;
+let previousY = 0;
+let dragDistance = 0;
+
+renderer.domElement.style.touchAction = 'pan-y';
+
+renderer.domElement.addEventListener('pointerdown', event => {
+
+    isDragging = true;
+
+    previousX = event.clientX;
+    previousY = event.clientY;
+
+    dragDistance = 0;
+
+    renderer.domElement.setPointerCapture(event.pointerId);
+});
+
+renderer.domElement.addEventListener('pointermove', event => {
+
+    if (!isDragging) return;
+
+    const movementX = event.clientX - previousX;
+    const movementY = event.clientY - previousY;
+
+    dragDistance +=
+        Math.abs(movementX) + Math.abs(movementY);
+
+    earthGroup.rotation.y += movementX * 0.005;
+    earthGroup.rotation.x += movementY * 0.003;
+
+    earthGroup.rotation.x = THREE.MathUtils.clamp(
+        earthGroup.rotation.x,
+        -0.5,
+        0.5
+    );
+
+    previousX = event.clientX;
+    previousY = event.clientY;
+});
+
+renderer.domElement.addEventListener('pointerup', event => {
+
+    isDragging = false;
+
+    if (dragDistance < 8) {
+        onEarthClick(event);
+    }
+});
+
+renderer.domElement.addEventListener('pointercancel', () => {
+    isDragging = false;
+});
+
+// ==========================================
+// HLAVNÁ ANIMÁCIA
+// ==========================================
+
+const clock = new THREE.Clock();
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const delta = Math.min(clock.getDelta(), 0.05);
+
+    const elapsed = clock.elapsedTime;
+
+    // POMALÁ ROTÁCIA GULE
+    if (!isDragging) {
+        earthGroup.rotation.y += delta * 0.15;
+    }
+
+    energyGroup.rotation.y += delta * 0.3;
+    energyGroup.rotation.x += delta * 0.12;
+
+    // VLÁKNA
+    energyLines.forEach((line, i) => {
+
+        line.rotation.x += delta * 0.04 * (i % 3 + 1);
+        line.rotation.y += delta * 0.05 * (i % 4 + 1);
+
+        line.material.opacity =
+            0.35 + Math.sin(elapsed * 3 + i) * 0.25;
+    });
+
+    // ČIASTOČKY
+    particles.rotation.y += delta * 0.2;
+    particles.rotation.x -= delta * 0.1;
+
+    // OBDĹŽNIKY
+    updateMarkers(delta);
+
+    // FARBY A POZADIE
+    updateColors(delta);
+
+    renderer.render(scene, camera);
+}
+
+animate();
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+function resizeEarth() {
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    if (!width || !height) return;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+}
+
+window.addEventListener('resize', resizeEarth);
+
+const resizeObserver = new ResizeObserver(resizeEarth);
+resizeObserver.observe(container);
+
+resizeEarth();
+</script>
+<script>
+
+const words = [
+    "SCROLLUJ",
+    "OBJAVUJ",
+    "NAUČ SA",
+    "PRIPRAV SA",
+    "ZAČNI TERAZ"
+];
+
+let index = 0;
+
+const flipWord = document.getElementById("flipWord");
+
+setInterval(() => {
+
+    flipWord.classList.add("flip");
+
+    setTimeout(() => {
+
+        index = (index + 1) % words.length;
+
+        flipWord.textContent = words[index];
+
+        flipWord.classList.remove("flip");
+
+    }, 700);
+
+}, 2500);
+
+</script>
+</html>
