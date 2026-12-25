@@ -2,32 +2,9 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<header class="top-navbar">
-    <h2>WayGo</h2>
-
-    <nav>
-        <a href="#domov">Domov</a>
-        <a href="#sluzby">Služby</a>
-        <a href="#kontakt">Kontakt</a>
-    </nav>
-
-    <button class="menu-btn">☰</button>
-</header>
-<div class="swipe-hint" id="swipeHint">
-    <svg viewBox="0 0 40 40">
-        <path d="M7 14 L20 27 L33 14"
-              fill="none"
-              stroke="white"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
-    </svg>
-
-    <span>SWIPE</span>
-</div>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WayGo</title>
+    <title>WayGo | Oficiálna stránka</title>
 
     <style>
         * {
@@ -36,197 +13,126 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-        }
+html {
+    scroll-snap-type: y mandatory;
+}
 
-        header {
-            display: flex;
+body {
+    margin: 0;
+}
+
+.page {
+    height: 100vh;
+    min-height: 500px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+}
+
+.page header {
+    flex-shrink: 0;
+}
+
+.page footer {
+    flex-shrink: 0;
+}
+
+.page main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+    header {
+    display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 25px 10%;
-            background: #111c33;
+            padding: 25px 8%;
+            border-bottom: 1px solid #222;
         }
 
-        header h2 {
-            color: #38bdf8;
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
         }
 
         nav a {
-            color: white;
+            color: #aaa;
             text-decoration: none;
             margin-left: 25px;
             transition: 0.3s;
         }
 
         nav a:hover {
-            color: #38bdf8;
+            color: white;
         }
 
         .hero {
-            min-height: 80vh;
+            height: 80vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 30px;
-            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            padding: 20px;
         }
 
         .hero h1 {
-            font-size: 55px;
+            font-size: 80px;
+            letter-spacing: 12px;
             margin-bottom: 20px;
         }
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
-
         .hero p {
+            color: #999;
             font-size: 18px;
-            color: #cbd5e1;
-            max-width: 600px;
-            line-height: 1.6;
+            margin-bottom: 30px;
         }
 
         .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 15px 35px;
-            background: #38bdf8;
-            color: #0f172a;
-            border-radius: 30px;
+            padding: 14px 35px;
+            border: 1px solid white;
+            color: white;
             text-decoration: none;
-            font-weight: bold;
             transition: 0.3s;
         }
 
         .btn:hover {
             background: white;
-            transform: scale(1.05);
+            color: black;
         }
 
-        .services {
-    height: 100vh;
-    min-height: 100vh;
-    padding: 100px 8% 30px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    background: radial-gradient(
-        ellipse at center,
-        #10264b,
-        #080d1a 75%
-    );
-}
-
-.services-title {
-    color: #00d9ff;
-    font-size: 42px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    margin-bottom: 40px;
-    text-align: center;
-    text-shadow: 0 0 20px rgba(0,217,255,0.5);
-}
-
-.cards {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 1200px;
-}
-
-.card {
-    flex: 1;
-    height: 65vh;
-    min-width: 0;
-
-    background: linear-gradient(
-        145deg,
-        #163b70,
-        #10294f,
-        #0c1e3d
-    );
-
-    border: 1px solid rgba(56,189,248,0.5);
-    border-radius: 20px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-
-    box-shadow:
-        0 10px 35px rgba(0,80,180,0.2),
-        inset 0 0 25px rgba(56,189,248,0.08);
-
-    transition: 0.4s;
-}
-.card i {
-    font-size: 95px;
-    color: #000000;
-
-    -webkit-text-stroke: 2px #38bdf8;
-
-    filter: drop-shadow(0 0 8px rgba(56,189,248,0.25));
-
-    transition: 0.4s;
-}
-.card:hover i {
-    transform: scale(1.15);
-    color: #000000;
-    -webkit-text-stroke: 2px #38bdf8;
-}
-.card h3 {
-    color: white;
-    font-size: 20px;
-    text-align: center;
-}
-
-.card:hover {
-    transform: translateY(-12px);
-    background: #263b57;
-    border-color: #38bdf8;
-    box-shadow: 0 15px 40px rgba(56,189,248,0.15);
-}
-@media(max-width: 700px) {
-    .services {
-        padding: 90px 15px 20px;
-    }
-
-    .cards {
-        gap: 10px;
-    }
-
-    .card {
-        height: 55vh;
-        border-radius: 12px;
-        gap: 15px;
-    }
-
-    .card i {
-        font-size: 30px;
-    }
-
-    .card h3 {
-        font-size: 11px;
-    }
-}
-        footer {
-            background: #111c33;
-            padding: 25px;
+        .about {
+            padding: 80px 10%;
             text-align: center;
-            color: #94a3b8;
+            background: #111;
+        }
+
+        .about h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #999;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            font-size: 13px;
         }
 
         @media (max-width: 600px) {
@@ -236,1813 +142,220 @@
             }
 
             nav a {
-                margin: 0 7px;
-                font-size: 14px;
+                margin: 0 8px;
+                font-size: 13px;
             }
 
             .hero h1 {
-                font-size: 36px;
+                font-size: 45px;
+                letter-spacing: 6px;
             }
         }
-        html {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-}
-
-body {
-    overflow-y: scroll;
-}
-
-section {
-    height: 100vh;
-    min-height: 100vh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-}
-.top-navbar {
+        
+.cookie-banner {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 75px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 0 8%;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(15px);
-
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    z-index: 9999;
-}
-
-.top-navbar h2 {
-    color: #38bdf8;
-}
-
-.top-navbar nav {
-    display: flex;
-    gap: 30px;
-}
-
-.top-navbar nav a {
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.top-navbar nav a:hover {
-    color: #38bdf8;
-}
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 25px;
-}
-
-/* Mobil */
-@media(max-width: 600px) {
-    .top-navbar {
-        padding: 0 20px;
-    }
-
-    .top-navbar nav {
-        gap: 12px;
-    }
-
-    .top-navbar nav a {
-        font-size: 12px;
-    }
-}
-.swipe-hint {
-    position: fixed;
-    bottom: 30px;
+    bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 9998;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-
-    color: white;
-    opacity: 0.5;
-    pointer-events: none;
-
-    animation: swipeFade 4s forwards;
+    width: 90%;
+    max-width: 450px;
+    background: #111;
+    border: 1px solid #444;
+    padding: 30px;
+    border-radius: 12px;
+    z-index: 9999;
+    box-shadow: 0 10px 40px #000;
 }
 
-.swipe-hint svg {
-    width: 48px;
-    height: 48px;
-    animation: swipeMove 1.2s infinite ease-in-out;
-}
-
-.swipe-hint span {
-    font-size: 13px;
-    letter-spacing: 5px;
-    font-weight: 600;
-}
-
-@keyframes swipeMove {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(12px);
-    }
-}
-
-@keyframes swipeFade {
-    0%, 70% {
-        opacity: 0.5;
-    }
-    100% {
-        opacity: 0;
-    }
-}
-.hero {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1000px;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-}
-
-.flip-container {
-    perspective: 1000px;
-}
-
-.flip-word {
-    font-size: clamp(55px, 10vw, 120px);
-    font-weight: 900;
-    color: #38bdf8;
-    letter-spacing: 8px;
-
-    transform-style: preserve-3d;
-    transition: transform 0.7s ease, opacity 0.7s ease;
-    text-shadow: 0 10px 30px rgba(56,189,248,0.3);
-}
-
-.flip-word.flip {
-    transform: rotateX(90deg);
-    opacity: 0;
-}
-
-/* ===== WAYGO FUTURISTIC DESIGN ===== */
-
-:root {
-    --bg: #080d1a;
-    --card: #101e38;
-    --blue: #00d9ff;
-    --electric: #1769ff;
-    --white: #f0f8ff;
-}
-
-body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: Arial, sans-serif;
-}
-
-/* NAVBAR */
-
-.top-navbar {
-    background: rgba(8, 13, 26, 0.75);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(0,217,255,0.2);
-    box-shadow: 0 5px 30px rgba(0,100,255,0.08);
-}
-
-.top-navbar h2 {
-    color: var(--blue);
+.cookie-banner h2 {
     letter-spacing: 3px;
-    text-shadow: 0 0 15px rgba(0,217,255,0.5);
-}
-
-.top-navbar nav a {
-    color: #dceeff;
-    font-size: 14px;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-.top-navbar nav a:hover {
-    color: var(--blue);
-    text-shadow: 0 0 12px var(--blue);
-}
-
-/* HERO */
-
-.hero {
-    background: var(--bg);
-    position: relative;
-}
-
-.flip-word {
-    color: var(--blue);
-    font-weight: 900;
-    letter-spacing: 12px;
-    text-shadow:
-        0 0 10px rgba(0,217,255,0.8),
-        0 0 35px rgba(0,100,255,0.5);
-}
-
-/* SERVICES */
-
-.services {
-    background:
-        radial-gradient(
-            ellipse at center,
-            #10264b 0%,
-            #080d1a 75%
-        );
-}
-
-/* CARDS */
-
-.card {
-    background: linear-gradient(
-        145deg,
-        #142e55,
-        #0d1b35,
-        #101e38
-    );
-
-    border: 1px solid rgba(0,217,255,0.35);
-    border-radius: 22px;
-
-    box-shadow:
-        0 10px 40px rgba(0,80,255,0.15),
-        inset 0 0 30px rgba(0,217,255,0.04);
-
-    position: relative;
-    overflow: hidden;
-
-    transition: 0.4s ease;
-}
-
-/* SVETELNÝ EFEKT */
-
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0,217,255,0.12),
-        transparent
-    );
-
-    transition: 0.7s;
-}
-
-.card:hover::before {
-    left: 100%;
-}
-
-.card:hover {
-    transform: translateY(-12px) scale(1.02);
-
-    border-color: var(--blue);
-
-    box-shadow:
-        0 15px 50px rgba(0,150,255,0.3),
-        0 0 20px rgba(0,217,255,0.15);
-}
-
-/* IKONKY */
-
-.card i {
-    font-size: 95px;
-    color: #000000;
-    -webkit-text-stroke: 2px var(--blue);
-
-    filter: drop-shadow(0 0 12px rgba(0,217,255,0.4));
-
-    transition: 0.4s;
-}
-
-.card:hover i {
-    transform: scale(1.18);
-    filter: drop-shadow(0 0 20px var(--blue));
-}
-
-/* NADPISY */
-
-.card h3 {
-    color: var(--white);
-    font-size: 19px;
-    letter-spacing: 2px;
-    text-shadow: 0 0 12px rgba(0,217,255,0.3);
-}
-
-/* SWIPE */
-
-.swipe-hint {
-    color: var(--blue);
-}
-
-.swipe-hint svg {
-    filter: drop-shadow(0 0 8px var(--blue));
-}
-
-/* MOBILE */
-
-@media(max-width: 700px) {
-    .card i {
-        font-size: 35px;
-    }
-
-    .card h3 {
-        font-size: 11px;
-        letter-spacing: 1px;
-    }
-}
-.services-title {
-    color: #00d9ff;
-    font-size: 42px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    text-align: center;
-    margin-bottom: 35px;
-
-    text-shadow: 0 0 20px rgba(0,217,255,0.5);
-}
-
-/* ===== 3D FLIP CARDS ===== */
-
-.cards {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    width: 100%;
-    max-width: 1200px;
-    perspective: 1200px;
-}
-
-.flip-card {
-    flex: 1;
-    height: 60vh;
-    min-width: 0;
-    cursor: pointer;
-    perspective: 1200px;
-}
-
-.flip-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-
-    transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
-}
-
-/* OTOČENIE PRI HOVER */
-
-@media (hover: hover) and (pointer: fine) {
-    .flip-card:hover .flip-inner {
-        transform: rotateY(180deg);
-    }
-}
-
-/* OTOČENIE PRI KLIKNUTÍ */
-
-.flip-card.is-flipped .flip-inner {
-    transform: rotateY(180deg);
-}
-
-/* PREDNÁ A ZADNÁ STRANA */
-
-.card-front,
-.card-back {
-    position: absolute;
-    inset: 0;
-
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-
-    border-radius: 22px;
-    border: 1px solid rgba(0,217,255,0.5);
-
-    background: linear-gradient(
-        145deg,
-        #163b70,
-        #0d1b35,
-        #101e38
-    );
-
-    box-shadow:
-        0 10px 40px rgba(0,80,255,0.2),
-        inset 0 0 30px rgba(0,217,255,0.06);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-}
-
-/* PREDNÁ STRANA */
-
-.card-front i {
-    font-size: clamp(50px, 6vw, 100px);
-    color: #000;
-    -webkit-text-stroke: 2px #00d9ff;
-
-    filter: drop-shadow(0 0 12px rgba(0,217,255,0.5));
-    margin-bottom: 30px;
-}
-
-.card-front h3 {
-    color: white;
-    font-size: clamp(13px, 1.5vw, 20px);
-    text-align: center;
-    letter-spacing: 2px;
-}
-
-.card-front span {
-    color: #00d9ff;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 35px;
-}
-
-/* ZADNÁ STRANA */
-
-.card-back {
-    transform: rotateY(180deg);
-    background: linear-gradient(
-        145deg,
-        #102d59,
-        #081426
-    );
-
-    border-color: #00d9ff;
-    box-shadow: 0 0 30px rgba(0,217,255,0.2);
-}
-
-.card-back h3 {
-    color: #00d9ff;
-    font-size: 20px;
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-.card-line {
-    width: 55px;
-    height: 3px;
-    background: #00d9ff;
-    box-shadow: 0 0 12px #00d9ff;
     margin-bottom: 20px;
 }
 
-.card-back p {
-    color: #e5f5ff;
-    font-size: 15px;
-    margin: 8px 0;
-    text-align: center;
+.cookie-banner h3 {
+    margin-bottom: 12px;
 }
 
-.card-back span {
-    color: #00d9ff;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 25px;
+.cookie-banner p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
 }
 
-/* MOBIL */
-
-@media(max-width: 700px) {
-
-    .cards {
-        gap: 10px;
-    }
-
-    .flip-card {
-        height: 48vh;
-    }
-
-    .card-front,
-    .card-back {
-        padding: 8px;
-        border-radius: 12px;
-    }
-
-    .card-front i {
-        font-size: 35px;
-        margin-bottom: 15px;
-    }
-
-    .card-front h3 {
-        font-size: 10px;
-        letter-spacing: 0;
-    }
-
-    .card-front span {
-        font-size: 8px;
-        margin-top: 20px;
-    }
-
-    .card-back h3 {
-        font-size: 12px;
-    }
-
-    .card-back p {
-        font-size: 10px;
-        margin: 6px 0;
-    }
-
-    .card-back span {
-        font-size: 9px;
-        margin-top: 12px;
-    }
-}
-
-/* ===== ENERGY ORB SECTION ===== */
-
-.offer-section {
-    height: 100vh;
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-
+.cookie-buttons {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            #10264b,
-            #080d1a 75%
-        );
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.offer-title {
-    position: relative;
-    z-index: 5;
-
-    color: #00d9ff;
-    font-size: clamp(25px, 4vw, 48px);
-    font-weight: 900;
-    letter-spacing: 5px;
-    text-align: center;
-
-    text-shadow:
-        0 0 15px #00d9ff,
-        0 0 35px rgba(0,217,255,0.5);
-
-    margin-bottom: 15px;
-}
-
-/* ENERGY BALL */
-
-.energy-container {
-    width: 350px;
-    height: 350px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    perspective: 1000px;
-}
-
-.energy-orb {
-    position: relative;
-    width: 230px;
-    height: 230px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            #ffffff 0%,
-            #00eaff 10%,
-            #1769ff 30%,
-            #07152f 65%,
-            transparent 75%
-        );
-
-    box-shadow:
-        0 0 25px #00d9ff,
-        0 0 60px #1769ff,
-        0 0 120px rgba(0,217,255,0.7),
-        inset 0 0 35px #00d9ff;
-
-    animation: orbFloat 4s ease-in-out infinite,
-               orbPulse 3s ease-in-out infinite;
-}
-
-/* JADRO */
-
-.orb-core {
-    position: absolute;
-    inset: 25%;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        white,
-        #00d9ff 35%,
-        #1769ff 75%,
-        transparent
-    );
-
-    filter: blur(12px);
-
-    animation: coreEnergy 2s infinite alternate;
-}
-
-/* ENERGETICKÉ KRUHY */
-
-.orb-ring {
-    position: absolute;
-    inset: -15px;
-
-    border: 2px solid rgba(0,217,255,0.8);
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 15px #00d9ff,
-        inset 0 0 15px #00d9ff;
-}
-
-.ring-one {
-    animation: rotateRing 5s linear infinite;
-    transform: rotateX(65deg);
-}
-
-.ring-two {
-    inset: -25px;
-    border-color: rgba(23,105,255,0.8);
-    animation: rotateRing 7s linear infinite reverse;
-    transform: rotateY(65deg);
-}
-
-.ring-three {
-    inset: -35px;
-    border-color: rgba(0,217,255,0.4);
-    animation: rotateRing 9s linear infinite;
-    transform: rotateX(45deg) rotateY(45deg);
-}
-
-/* ŽIARA */
-
-.orb-glow {
-    position: absolute;
-    inset: -80px;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(0,217,255,0.2),
-        transparent 70%
-    );
-
-    z-index: -1;
-    animation: glowPulse 3s infinite alternate;
-}
-
-/* TEXT */
-
-.offer-text {
-    color: #cceeff;
-    font-size: 17px;
-    text-align: center;
-    max-width: 550px;
-    line-height: 1.7;
-    padding: 20px;
-}
-
-/* ANIMÁCIE */
-
-@keyframes orbFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-20px) rotate(8deg);
-    }
-}
-
-@keyframes orbPulse {
-    0%, 100% {
-        filter: brightness(1);
-    }
-    50% {
-        filter: brightness(1.5);
-    }
-}
-
-@keyframes coreEnergy {
-    from {
-        transform: scale(0.8);
-        opacity: 0.6;
-    }
-    to {
-        transform: scale(1.2);
-        opacity: 1;
-    }
-}
-
-@keyframes rotateRing {
-    from {
-        transform: rotate(0deg) rotateX(65deg);
-    }
-    to {
-        transform: rotate(360deg) rotateX(65deg);
-    }
-}
-
-@keyframes glowPulse {
-    from {
-        opacity: 0.4;
-        transform: scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1.2);
-    }
-}
-
-/* MOBIL */
-
-@media(max-width: 600px) {
-    .energy-container {
-        transform: scale(0.8);
-    }
-
-    .offer-title {
-        letter-spacing: 2px;
-        padding: 0 15px;
-    }
-
-    .offer-text {
-        font-size: 14px;
-    }
-}
-
-/* ===== POHYBLIVÉ KRUHY SO ŠTVORČEKMI ===== */
-
-.orb-ring {
-    position: absolute;
-    border: 2px solid rgba(0,217,255,0.65);
-    border-radius: 50%;
-    transform-origin: center;
-}
-
-/* PRVÝ KRUH */
-
-.ring-one {
-    inset: -15px;
-    animation: orbitOne 5s linear infinite;
-}
-
-/* DRUHÝ KRUH */
-
-.ring-two {
-    inset: -25px;
-    border-color: rgba(23,105,255,0.8);
-    animation: orbitTwo 7s linear infinite;
-}
-
-/* TRETÍ KRUH */
-
-.ring-three {
-    inset: -35px;
-    border-color: rgba(0,217,255,0.5);
-    animation: orbitThree 9s linear infinite;
-}
-
-/* ZAOBLENÉ ŠTVORČEKY */
-
-.orb-square {
-    position: absolute;
-
-    width: 18px;
-    height: 18px;
-
-    top: 50%;
-    right: -9px;
-
-    transform: translateY(-50%) rotate(45deg);
-
-    border-radius: 5px;
-
-    background: #00eaff;
-    border: 2px solid white;
-
-    box-shadow:
-        0 0 10px #00d9ff,
-        0 0 25px #00d9ff,
-        0 0 40px rgba(0,217,255,0.8);
-}
-
-/* FARBY ŠTVORČEKOV */
-
-.ring-two .orb-square {
-    background: #1769ff;
-    box-shadow:
-        0 0 10px #1769ff,
-        0 0 30px #1769ff;
-}
-
-.ring-three .orb-square {
+.cookie-buttons button {
+    padding: 13px;
+    cursor: pointer;
     background: white;
-    box-shadow:
-        0 0 12px white,
-        0 0 30px #00d9ff;
+    color: black;
+    border: 1px solid white;
+    border-radius: 5px;
+    font-weight: bold;
 }
 
-/* ANIMÁCIE */
-
-@keyframes orbitOne {
-    from {
-        transform: rotate(0deg) rotateX(65deg);
-    }
-    to {
-        transform: rotate(360deg) rotateX(65deg);
-    }
+.cookie-buttons button:last-child {
+    background: transparent;
+    color: white;
+}
+.login-btn {
+    border: 1px solid white;
+    padding: 10px 22px;
+    color: white !important;
+    transition: 0.3s;
 }
 
-@keyframes orbitTwo {
-    from {
-        transform: rotate(0deg) rotateY(65deg);
-    }
-    to {
-        transform: rotate(-360deg) rotateY(65deg);
-    }
-}
-
-@keyframes orbitThree {
-    from {
-        transform: rotate(0deg) rotateX(45deg) rotateY(45deg);
-    }
-    to {
-        transform: rotate(360deg) rotateX(45deg) rotateY(45deg);
-    }
-}
-
-/* ===== 3D PLANÉTA ZEM ===== */
-
-#earth-container {
-    width: 100%;
-    height: 430px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: grab;
-}
-
-#earth-container:active {
-    cursor: grabbing;
-}
-
-#earth-container canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.benefit-info {
-    min-height: 100px;
-    text-align: center;
-    padding: 10px 20px;
-    max-width: 500px;
-}
-
-.benefit-info h3 {
-    color: #00d9ff;
-    font-size: 23px;
-    margin-bottom: 12px;
-    text-shadow: 0 0 15px #00d9ff;
-}
-
-.benefit-info p {
-    color: #cceeff;
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-@media(max-width: 600px) {
-    #earth-container {
-        height: 330px;
-    }
-
-    .benefit-info h3 {
-        font-size: 18px;
-    }
-
-    .benefit-info p {
-        font-size: 13px;
-    }
-}
-     .hero {
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
-
-.video-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(3, 7, 17, 0.65);
-    z-index: 1;
-}
-
-.flip-container {
-    position: relative;
-    z-index: 2;
+.login-btn:hover {
+    background: white;
+    color: black !important;
 }
     </style>
-    <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
-    <section class="hero" id="domov">
 
-    <!-- VIDEO NA POZADÍ -->
-    <video class="hero-video" autoplay muted loop playsinline>
-        <source src="video.mp4" type="video/mp4">
-    </video>
+    <!-- OBRAZOVKA 1 -->
+    <section class="page" id="home">
 
-    <!-- TMAVÁ VRSTVA NAD VIDEOM -->
-    <div class="video-overlay"></div>
+        <header>
+            <div class="logo">WAYGO.</div>
 
-    <!-- TEXT V POPREDÍ -->
-    <div class="flip-container">
-        <div class="flip-word" id="flipWord">
-            SCROLLUJ
-        </div>
-    </div>
+            <nav>
+    <a href="#home">Domov</a>
+    <a href="#about">O nás</a>
+    <a href="#contact">Kontakt</a>
+    <a href="login.html" class="login-btn">LOGIN</a>
+</nav>
+        </header>
 
-</section>
-    <section class="services" id="sluzby">
-<h2 class="services-title">NAUČ SA:</h2>
-    
-<div class="cards">
+        <main class="hero">
+            <h1>WAYGO.</h1>
+            <p>Nový smer. Nové možnosti.</p>
+            <a href="#about" class="btn">Zistiť viac</a>
+        </main>
 
-    <!-- MATURITA -->
-    <div class="flip-card" onclick="flipCard(this)">
+        <footer>
+            © 2026 WayGo. Všetky práva vyhradené.
+        </footer>
 
-        <div class="flip-inner">
-
-            <div class="card-front">
-                <i class="fa-solid fa-award"></i>
-                <h3>MATURITA</h3>
-                <span>POZRI TÉMY ↓</span>
-            </div>
-
-            <div class="card-back">
-                <h3>MATURITA</h3>
-                <div class="card-line"></div>
-                <p>Slovenský jazyk</p>
-                <p>Anglický jazyk</p>
-                <p>Matematika</p>
-                <p>Dejepis</p>
-                <p>Biológia</p>
-                <span>↩ SPÄŤ</span>
-            </div>
-
-        </div>
-    </div>
+    </section>
 
 
-    <!-- MEDICÍNA -->
-    <div class="flip-card" onclick="flipCard(this)">
+    <!-- OBRAZOVKA 2 -->
+    <section class="page" id="about">
 
-        <div class="flip-inner">
+        <header>
+            <div class="logo">WAYGO.</div>
 
-            <div class="card-front">
-                <i class="fa-solid fa-stethoscope"></i>
-                <h3>PRIJÍMAČKY<br>NA MEDICÍNU</h3>
-                <span>POZRI TÉMY ↓</span>
-            </div>
+            <nav>
+                <a href="#home">Domov</a>
+                <a href="#about">O nás</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+        </header>
 
-            <div class="card-back">
-                <h3>MEDICÍNA</h3>
-                <div class="card-line"></div>
-                <p>Biológia</p>
-                <p>Chémia</p>
-                <p>Anatómia</p>
-                <p>Genetika</p>
-                <p>Modelové otázky</p>
-                <span>↩ SPÄŤ</span>
-            </div>
+        <main class="about">
+            <h2>O projekte WayGo</h2>
 
-        </div>
-    </div>
+            <p>
+                Vitaj na oficiálnej stránke WayGo.
+                Toto je miesto, kde sa začína nová cesta.
+                Viac informácií už čoskoro.
+            </p>
+        </main>
+
+        <footer>
+            © 2026 WayGo. Všetky práva vyhradené.
+        </footer>
+
+    </section>
 
 
-    <!-- VYSOKÁ ŠKOLA -->
-    <div class="flip-card" onclick="flipCard(this)">
+    <!-- OBRAZOVKA 3 -->
+    <section class="page" id="contact">
 
-        <div class="flip-inner">
+        <header>
+            <div class="logo">WAYGO.</div>
 
-            <div class="card-front">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <h3>VYSOKÁ ŠKOLA</h3>
-                <span>POZRI TÉMY ↓</span>
-            </div>
+            <nav>
+                <a href="#home">Domov</a>
+                <a href="#about">O nás</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+        </header>
 
-            <div class="card-back">
-                <h3>VYSOKÁ ŠKOLA</h3>
-                <div class="card-line"></div>
-                <p>Prijímacie skúšky</p>
-                <p>Odborné predmety</p>
-                <p>Prípravné testy</p>
-                <p>Študijné materiály</p>
-                <p>Modelové otázky</p>
-                <span>↩ SPÄŤ</span>
-            </div>
+        <main class="about">
+            <h2>Kontakt</h2>
+            <p>Už čoskoro tu nájdeš naše kontaktné informácie.</p>
+        </main>
 
-        </div>
+        <footer>
+            © 2026 WayGo. Všetky práva vyhradené.
+        </footer>
+
+    </section>
+
+<div id="cookie-banner" class="cookie-banner">
+
+    <h2>WAYGO.</h2>
+
+    <h3>Vaše súkromie je pre nás dôležité.</h3>
+
+    <p>
+        Táto stránka používa cookies na zabezpečenie
+        správneho fungovania a zlepšenie používateľského zážitku.
+    </p>
+
+    <div class="cookie-buttons">
+        <button onclick="acceptCookies()">
+            Prijať všetky
+        </button>
+
+        <button onclick="rejectCookies()">
+            Odmietnuť nepovinné
+        </button>
     </div>
 
 </div>
-
-
-    </div>
-
-</section>
-
-
-<section class="offer-section" id="ponuka">
-
-    <h2 class="offer-title">
-        ČO VŠETKO TI PONÚKAME?
-    </h2>
-
-    <div id="earth-container"></div>
-
-    <div class="benefit-info" id="benefitInfo">
-        <h3 id="benefitTitle">OBJAVUJ WAYGO</h3>
-        <p id="benefitDescription">
-            Klikni na štvorček na zemeguli a objav naše výhody.
-        </p>
-    </div>
-
-</section>
-
-    <footer id="kontakt">
-        <p>© 2026 Moja webová stránka | Všetky práva vyhradené</p>
-    </footer>
-
 </body>
-
-<script type="importmap">
-{
-    "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-    }
-}
-</script>
- 
-<script type="module">
-import * as THREE from 'three';
-
-// ==========================================
-// WAYGO - 3D ENERGY ORB
-// ==========================================
-
-const container = document.getElementById('earth-container');
-
-if (!container) {
-    console.error('Chýba #earth-container');
-} else {
-
-// SCÉNA
-const scene = new THREE.Scene();
-
-// KAMERA
-const camera = new THREE.PerspectiveCamera(
-    45,
-    1,
-    0.1,
-    100
-);
-
-camera.position.set(0, 0, 4.2);
-
-// RENDERER
-const renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: true
-});
-
-renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 2)
-);
-
-renderer.setSize(
-    container.clientWidth || 350,
-    container.clientHeight || 430
-);
-
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-container.innerHTML = '';
-container.appendChild(renderer.domElement);
-
-// ==========================================
-// HLAVNÁ SKUPINA
-// ==========================================
-
-const earthGroup = new THREE.Group();
-scene.add(earthGroup);
-
-// SVETLÁ
-scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-
-const light = new THREE.PointLight(0x00dfff, 4, 10);
-light.position.set(2, 2, 3);
-scene.add(light);
-
-// ==========================================
-// ENERGETICKÁ GUĽA
-// ==========================================
-
-const energyGroup = new THREE.Group();
-earthGroup.add(energyGroup);
-
-// JADRO
-const core = new THREE.Mesh(
-    new THREE.SphereGeometry(0.65, 64, 64),
-    new THREE.MeshBasicMaterial({
-        color: 0x008cff,
-        transparent: true,
-        opacity: 0.3
-    })
-);
-
-energyGroup.add(core);
-
-// VNÚTORNÉ JADRO
-const innerCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.42, 64, 64),
-    new THREE.MeshBasicMaterial({
-        color: 0x00dfff,
-        transparent: true,
-        opacity: 0.35
-    })
-);
-
-energyGroup.add(innerCore);
-
-// BIELE ENERGETICKÉ JADRO
-const whiteCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.2, 48, 48),
-    new THREE.MeshBasicMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.55
-    })
-);
-
-energyGroup.add(whiteCore);
-
-// VONKAJŠIA AURA
-const aura = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, 64, 64),
-    new THREE.MeshBasicMaterial({
-        color: 0x008cff,
-        transparent: true,
-        opacity: 0.16,
-        side: THREE.BackSide,
-        depthWrite: false
-    })
-);
-
-energyGroup.add(aura);
-
-// ==========================================
-// CHAOTICKÉ ENERGETICKÉ VLÁKNA
-// ==========================================
-
-const energyLines = [];
-
-for (let i = 0; i < 36; i++) {
-
-    const points = [];
-
-    const angle = Math.random() * Math.PI * 2;
-    const elevation = Math.random() * Math.PI;
-
-    for (let j = 0; j < 100; j++) {
-
-        const t = j / 99;
-
-        const radius =
-            0.62 +
-            Math.sin(t * 22 + i) * 0.12 +
-            Math.sin(t * 45 + i * 2) * 0.045;
-
-        const a =
-            angle +
-            t * 7 +
-            Math.sin(t * 15 + i) * 0.35;
-
-        const x =
-            radius * Math.cos(a) * Math.sin(elevation);
-
-        const y =
-            radius * Math.sin(a) * Math.sin(elevation);
-
-        const z =
-            radius * Math.cos(elevation);
-
-        points.push(new THREE.Vector3(x, y, z));
-    }
-
-    const geometry = new THREE.BufferGeometry()
-        .setFromPoints(points);
-
-    const material = new THREE.LineBasicMaterial({
-        color: i % 4 === 0 ? 0xffffff : 0x00eaff,
-        transparent: true,
-        opacity: 0.65,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-    });
-
-    const line = new THREE.Line(geometry, material);
-
-    energyGroup.add(line);
-
-    energyLines.push(line);
-}
-
-// ==========================================
-// ENERGETICKÉ ČIASTOČKY
-// ==========================================
-
-const particleCount = 1000;
-
-const particlePositions = new Float32Array(
-    particleCount * 3
-);
-
-for (let i = 0; i < particleCount; i++) {
-
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-
-    const radius = 0.72 + Math.random() * 0.48;
-
-    particlePositions[i * 3] =
-        radius * Math.sin(phi) * Math.cos(theta);
-
-    particlePositions[i * 3 + 1] =
-        radius * Math.sin(phi) * Math.sin(theta);
-
-    particlePositions[i * 3 + 2] =
-        radius * Math.cos(phi);
-}
-
-const particleGeometry = new THREE.BufferGeometry();
-
-particleGeometry.setAttribute(
-    'position',
-    new THREE.BufferAttribute(particlePositions, 3)
-);
-
-const particleMaterial = new THREE.PointsMaterial({
-    color: 0x66eeff,
-    size: 0.018,
-    transparent: true,
-    opacity: 0.9,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-});
-
-const particles = new THREE.Points(
-    particleGeometry,
-    particleMaterial
-);
-
-energyGroup.add(particles);
-  
-// ==========================================
-// VÝHODY WAYGO
-// ==========================================
-
-const benefits = [
-    {
-        title: 'ŠTUDIJNÉ MATERIÁLY',
-        description: 'Všetky študijné materiály nájdeš na jednom mieste.',
-        color: '#00d9ff',
-        lat: 20,
-        lon: 30,
-        tilt: -12
-    },
-    {
-        title: 'TESTY A KVÍZY',
-        description: 'Over si svoje vedomosti pomocou testov a kvízov.',
-        color: '#ff3030',
-        lat: 40,
-        lon: 120,
-        tilt: 15
-    },
-    {
-        title: 'MATURITA',
-        description: 'Priprav sa na maturitu jednoducho a efektívne.',
-        color: '#a855f7',
-        lat: -15,
-        lon: 90,
-        tilt: -8
-    },
-    {
-        title: 'UČENIE KDEKOĽVEK',
-        description: 'Uč sa kedykoľvek a kdekoľvek.',
-        color: '#00ffae',
-        lat: 5,
-        lon: -100,
-        tilt: 10
-    },
-    {
-        title: 'RÝCHLE OPAKOVANIE',
-        description: 'Opakuj si učivo rýchlo a jednoducho.',
-        color: '#ffb020',
-        lat: -40,
-        lon: -40,
-        tilt: -15
-    },
-    {
-        title: 'LEPŠIE VÝSLEDKY',
-        description: 'Priprav sa na úspech s WayGo.',
-        color: '#ff55c8',
-        lat: -35,
-        lon: 155,
-        tilt: 12
-    }
-];
-
-// ==========================================
-// VYTVORENIE OBDĹŽNIKOV
-// ==========================================
-
-const markers = [];
-
-function createMarker(benefit) {
-
-    const group = new THREE.Group();
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 192;
-
-    const ctx = canvas.getContext('2d');
-
-    // ČIERNE POZADIE
-    ctx.fillStyle = '#000000';
-
-    ctx.beginPath();
-    ctx.roundRect(5, 5, 502, 182, 25);
-    ctx.fill();
-
-    // MODRÝ OBRYS
-    ctx.lineWidth = 9;
-    ctx.strokeStyle = '#00d9ff';
-
-    ctx.beginPath();
-    ctx.roundRect(5, 5, 502, 182, 25);
-    ctx.stroke();
-// TEXT V OBDĹŽNIKU
-ctx.fillStyle = '#ffffff';
-ctx.font = 'bold 28px Arial';
-ctx.textAlign = 'center';
-ctx.textBaseline = 'middle';
-
-ctx.fillText(
-    benefit.title,
-    256,
-    96
-);
-    // TEXTÚRA
-    const texture = new THREE.CanvasTexture(canvas);
-
-    const material = new THREE.MeshBasicMaterial({
-        map: texture,
-        transparent: true,
-        side: THREE.DoubleSide
-    });
-
-    const geometry = new THREE.PlaneGeometry(0.55, 0.21);
-
-    const rectangle = new THREE.Mesh(geometry, material);
-
-    group.add(rectangle);
-
-    const lat = THREE.MathUtils.degToRad(benefit.lat);
-    const lon = THREE.MathUtils.degToRad(benefit.lon);
-
-    const radius = 1.55;
-
-    group.position.set(
-        -radius * Math.cos(lat) * Math.sin(lon),
-        radius * Math.sin(lat),
-        radius * Math.cos(lat) * Math.cos(lon)
-    );
-
-    group.userData.benefit = benefit;
-
-    earthGroup.add(group);
-    markers.push(group);
-}
-
-benefits.forEach(createMarker);
-
-// ==========================================
-// ANIMÁCIA OBDĹŽNIKOV
-// ==========================================
-
-let activeMarker = 0;
-let markerTimer = 0;
-
-const markerDuration = 5;
-
-function updateMarkers(delta) {
-
-    markerTimer += delta;
-
-    if (markerTimer >= markerDuration) {
-        markerTimer -= markerDuration;
-
-        activeMarker = (activeMarker + 1) % markers.length;
-    }
-
-    const progress = markerTimer / markerDuration;
-
-    // Obdĺžnik sa objaví, zostane a zmizne
-    let animationProgress;
-
-    if (progress < 0.2) {
-        animationProgress = progress / 0.2;
-    } else if (progress > 0.8) {
-        animationProgress = (1 - progress) / 0.2;
-    } else {
-        animationProgress = 1;
-    }
-
-    // Plynulá animácia
-    animationProgress = THREE.MathUtils.clamp(
-        animationProgress, 0, 1
-    );
-
-    animationProgress =
-        animationProgress * animationProgress *
-        (3 - 2 * animationProgress);
-
-    markers.forEach((marker, index) => {
-
-        const isActive = index === activeMarker;
-
-        const benefit = marker.userData.benefit;
-
-        const lat = THREE.MathUtils.degToRad(benefit.lat);
-        const lon = THREE.MathUtils.degToRad(benefit.lon);
-
-        const radius = 1.55;
-
-        marker.position.set(
-            -radius * Math.cos(lat) * Math.sin(lon),
-            radius * Math.sin(lat),
-            radius * Math.cos(lat) * Math.cos(lon)
-        );
-
-        const worldPosition = new THREE.Vector3();
-
-        marker.getWorldPosition(worldPosition);
-
-        const visibility = worldPosition.normalize().dot(
-            camera.position.clone().normalize()
-        );
-
-        const frontVisibility = THREE.MathUtils.clamp(
-            (visibility + 0.15) / 0.85,
-            0, 1
-        );
-
-        const scale = isActive
-            ? animationProgress * frontVisibility
-            : 0.001;
-
-        marker.scale.setScalar(Math.max(scale, 0.001));
-
-        marker.quaternion.copy(
-            camera.quaternion
-        );
-    });
-}
-
-// ==========================================
-// AUTOMATICKÁ ZMENA FARIEB
-// ==========================================
-
-let currentColor = new THREE.Color('#00d9ff');
-let targetColor = new THREE.Color('#00d9ff');
-
-let currentBackground = new THREE.Color('#080d1a');
-let targetBackground = new THREE.Color('#080d1a');
-
-function updateColors(delta) {
-
-    const progress = markerTimer / markerDuration;
-
-    const benefit = benefits[activeMarker];
-
-    // Prvá časť intervalu: nová farba
-    // Posledná časť: návrat na modrú
-
-    const returningToBlue = progress > 0.75;
-
-    if (returningToBlue) {
-        targetColor.set('#00d9ff');
-        targetBackground.set('#080d1a');
-    } else {
-        targetColor.set(benefit.color);
-        targetBackground.set(benefit.color);
-    }
-
-    const smoothSpeed = 1 - Math.exp(-3 * delta);
-
-    currentColor.lerp(targetColor, smoothSpeed);
-
-    currentBackground.lerp(
-        targetBackground,
-        smoothSpeed
-    );
-
-    // GUĽA
-    core.material.color.copy(currentColor);
-    innerCore.material.color.copy(currentColor);
-    aura.material.color.copy(currentColor);
-
-    light.color.copy(currentColor);
-
-    energyLines.forEach(line => {
-        line.material.color.copy(currentColor);
-    });
-
-    particles.material.color.copy(currentColor);
-
-    // POZADIE
-    document.querySelector('.offer-section').style.background =
-        `radial-gradient(
-            ellipse at center,
-            ${currentBackground.getStyle()}55,
-            #080d1a 75%
-        )`;
-
-    // TEXT POD GUĽOU
-    const title = document.getElementById('benefitTitle');
-    const description = document.getElementById('benefitDescription');
-
-    title.textContent = benefit.title;
-    description.textContent = benefit.description;
-
-    title.style.color = benefit.color;
-}
-
-// ==========================================
-// KLIKNUTIE NA OBDĹŽNIK
-// ==========================================
-
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
-
-function onEarthClick(event) {
-
-    const rect = renderer.domElement.getBoundingClientRect();
-
-    mouse.x =
-        ((event.clientX - rect.left) / rect.width) * 2 - 1;
-
-    mouse.y =
-        -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-    raycaster.setFromCamera(mouse, camera);
-
-    const intersections = raycaster.intersectObjects(
-        markers,
-        true
-    );
-
-    for (const hit of intersections) {
-
-        let object = hit.object;
-
-        while (object && !object.userData.benefit) {
-            object = object.parent;
-        }
-
-        if (object && object.userData.benefit) {
-
-            const benefit = object.userData.benefit;
-
-            document.getElementById('benefitTitle').textContent =
-                benefit.title;
-
-            document.getElementById('benefitDescription').textContent =
-                benefit.description;
-
-            targetColor.set(benefit.color);
-            targetBackground.set(benefit.color);
-
-            break;
-        }
-    }
-}
-
-// ==========================================
-// MYŠ A DOTYK
-// ==========================================
-
-let isDragging = false;
-let previousX = 0;
-let previousY = 0;
-let dragDistance = 0;
-
-renderer.domElement.style.touchAction = 'pan-y';
-
-renderer.domElement.addEventListener('pointerdown', event => {
-
-    isDragging = true;
-
-    previousX = event.clientX;
-    previousY = event.clientY;
-
-    dragDistance = 0;
-
-    renderer.domElement.setPointerCapture(event.pointerId);
-});
-
-renderer.domElement.addEventListener('pointermove', event => {
-
-    if (!isDragging) return;
-
-    const movementX = event.clientX - previousX;
-    const movementY = event.clientY - previousY;
-
-    dragDistance +=
-        Math.abs(movementX) + Math.abs(movementY);
-
-    earthGroup.rotation.y += movementX * 0.005;
-    earthGroup.rotation.x += movementY * 0.003;
-
-    earthGroup.rotation.x = THREE.MathUtils.clamp(
-        earthGroup.rotation.x,
-        -0.5,
-        0.5
-    );
-
-    previousX = event.clientX;
-    previousY = event.clientY;
-});
-
-renderer.domElement.addEventListener('pointerup', event => {
-
-    isDragging = false;
-
-    if (dragDistance < 8) {
-        onEarthClick(event);
-    }
-});
-
-renderer.domElement.addEventListener('pointercancel', () => {
-    isDragging = false;
-});
-
-// ==========================================
-// HLAVNÁ ANIMÁCIA
-// ==========================================
-
-const clock = new THREE.Clock();
-
-function animate() {
-
-    requestAnimationFrame(animate);
-
-    const delta = Math.min(clock.getDelta(), 0.05);
-
-    const elapsed = clock.elapsedTime;
-
-    // POMALÁ ROTÁCIA GULE
-    if (!isDragging) {
-        earthGroup.rotation.y += delta * 0.15;
-    }
-
-    energyGroup.rotation.y += delta * 0.3;
-    energyGroup.rotation.x += delta * 0.12;
-
-    // VLÁKNA
-    energyLines.forEach((line, i) => {
-
-        line.rotation.x += delta * 0.04 * (i % 3 + 1);
-        line.rotation.y += delta * 0.05 * (i % 4 + 1);
-
-        line.material.opacity =
-            0.35 + Math.sin(elapsed * 3 + i) * 0.25;
-    });
-
-    // ČIASTOČKY
-    particles.rotation.y += delta * 0.2;
-    particles.rotation.x -= delta * 0.1;
-
-    // OBDĹŽNIKY
-    updateMarkers(delta);
-
-    // FARBY A POZADIE
-    updateColors(delta);
-
-    renderer.render(scene, camera);
-}
-
-animate();
-
-// ==========================================
-// RESPONSIVE
-// ==========================================
-
-function resizeEarth() {
-
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
-}
-
-window.addEventListener('resize', resizeEarth);
-
-const resizeObserver = new ResizeObserver(resizeEarth);
-resizeObserver.observe(container);
-
-resizeEarth();
-</script>
 <script>
+document.addEventListener("wheel", function(e) {
+    if (Math.abs(e.deltaY) < 10) return;
 
-const words = [
-    "SCROLLUJ",
-    "OBJAVUJ",
-    "NAUČ SA",
-    "PRIPRAV SA",
-    "ZAČNI TERAZ"
-];
+    const sections = document.querySelectorAll("section");
+    const current = Math.round(window.scrollY / window.innerHeight);
 
-let index = 0;
+    if (e.deltaY > 0 && current < sections.length - 1) {
+        sections[current + 1].scrollIntoView({
+            behavior: "smooth"
+        });
+    } else if (e.deltaY < 0 && current > 0) {
+        sections[current - 1].scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+});
 
-const flipWord = document.getElementById("flipWord");
+function acceptCookies() {
+    localStorage.setItem("waygo-cookies", "accepted");
+    document.getElementById("cookie-banner").style.display = "none";
+}
 
-setInterval(() => {
+function rejectCookies() {
+    localStorage.setItem("waygo-cookies", "rejected");
+    document.getElementById("cookie-banner").style.display = "none";
+}
 
-    flipWord.classList.add("flip");
-
-    setTimeout(() => {
-
-        index = (index + 1) % words.length;
-
-        flipWord.textContent = words[index];
-
-        flipWord.classList.remove("flip");
-
-    }, 700);
-
-}, 2500);
-
+window.addEventListener("DOMContentLoaded", function() {
+    if (localStorage.getItem("waygo-cookies")) {
+        document.getElementById("cookie-banner").style.display = "none";
+    }
+});
 </script>
 </html>
+
