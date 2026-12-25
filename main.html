@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WayGo | Main</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        main {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .welcome h1 {
+            font-size: 42px;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">WAYGO.</div>
+
+        <button onclick="logout()">
+            ODHLÁSIŤ SA
+        </button>
+
+    </header>
+
+    <main>
+
+        <div class="welcome">
+
+            <h1 id="welcomeName">WELCOME.</h1>
+
+            <p id="userEmail">Načítavam účet...</p>
+
+            <p>Vitaj vo svojom WayGo účte.</p>
+
+        </div>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+        const SUPABASE_URL = "https://qtvkhvbchayzpgytuygd.supabase.co";
+
+        const SUPABASE_KEY = "sb_publishable_6G1x1rdmJ11UdIISMLtJ9A_YzNmW6Ao";
+
+        const supabase = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+
+        // KONTROLA PRIHLÁSENIA
+
+        async function checkUser() {
+
+            const { data, error } = await supabase.auth.getUser();
+
+            if (error || !data.user) {
+
+                window.location.replace("login.html");
+                return;
+
+            }
+
+            const user = data.user;
+
+            const name = user.user_metadata?.full_name
+                || user.user_metadata?.name
+                || "WAYGO USER";
+
+            document.getElementById("welcomeName").textContent =
+                "WELCOME, " + name.toUpperCase() + ".";
+
+            document.getElementById("userEmail").textContent =
+                user.email;
+
+        }
+
+
+        // ODHLÁSENIE
+
+        async function logout() {
+
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            window.location.replace("login.html");
+
+        }
+
+
+        checkUser();
+
+    </script>
+
+</body>
+</html>
