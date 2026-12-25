@@ -463,15 +463,33 @@ document.getElementById("registerForm")
 
 async function socialLogin(provider) {
 
-    const { error } = await supabase.auth.signInWithOAuth({
-        provider,
-        options: {
-            redirectTo: window.location.origin + "/home.html"
-        }
-    });
+    console.log("Spúšťam OAuth:", provider);
 
-    if (error) {
-        alert(error.message);
+    try {
+
+        const { data, error } = await supabase.auth.signInWithOAuth({
+
+            provider: "google",
+
+            options: {
+                redirectTo: window.location.origin + "/home.html"
+            }
+
+        });
+
+        if (error) {
+            console.error("Supabase OAuth chyba:", error);
+            alert("OAuth chyba: " + error.message);
+            return;
+        }
+
+        console.log("OAuth spustený:", data);
+
+    } catch (error) {
+
+        console.error("JavaScript chyba:", error);
+        alert("Chyba: " + error.message);
+
     }
 
 }
