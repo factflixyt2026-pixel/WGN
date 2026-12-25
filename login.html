@@ -461,39 +461,35 @@ document.getElementById("registerForm")
 
 // GOOGLE A APPLE
 
-async function socialLogin(provider) {
 
-    console.log("Spúšťam OAuth:", provider);
+async function socialLogin(provider) {
 
     try {
 
+        console.log("Spúšťam:", provider);
+
         const { data, error } = await supabase.auth.signInWithOAuth({
-
-            provider: "google",
-
+            provider: provider,
             options: {
                 redirectTo: window.location.origin + "/home.html"
             }
-
         });
 
         if (error) {
-            console.error("Supabase OAuth chyba:", error);
-            alert("OAuth chyba: " + error.message);
+            console.error(error);
+            alert(error.message);
             return;
         }
 
-        console.log("OAuth spustený:", data);
-
     } catch (error) {
 
-        console.error("JavaScript chyba:", error);
-        alert("Chyba: " + error.message);
+        console.error(error);
+        alert("Chyba pri prihlasovaní: " + error.message);
 
     }
 
 }
-    </script>
+</script>
 
 </body>
 </html>
