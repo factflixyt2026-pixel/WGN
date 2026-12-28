@@ -578,10 +578,11 @@ document.getElementById("googleButton")
         );
 
         showMessage(
-            "Úspešne si prihlásený/á cez Google!",
-            "success"
-        );
+    "Úspešne si prihlásený/á cez Google!",
+    "success"
+);
 
+window.location.href = "home.html";
     } catch (error) {
 
         showMessage(getErrorMessage(error), "error");
