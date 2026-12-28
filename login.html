@@ -426,24 +426,23 @@ import {
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 
-/* SEM VLOZ SVOJE FIREBASE UDAJE */
-
-<script type="module">
-    apiKey: "AIzaSyDtt73BY2AhGXdn2LdBkLiv68Tthzfsl0E",
+const firebaseConfig = {
+    apiKey: "TVOJ_API_KEY",
     authDomain: "waygo-ef248.firebaseapp.com",
     projectId: "waygo-ef248",
     storageBucket: "waygo-ef248.firebasestorage.app",
     messagingSenderId: "319573453917",
     appId: "1:319573453917:web:2eca2e82f4b5628bedf1b4",
     measurementId: "G-NJCN1F46NW"
-/* INICIALIZACIA */
+};
+
+
+/* INICIALIZÁCIA */
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 const googleProvider = new GoogleAuthProvider();
-
-
 /* ELEMENTY */
 
 const form = document.getElementById("authForm");
