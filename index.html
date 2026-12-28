@@ -1771,6 +1771,149 @@
         font-size: 13px;
     }
 }
+        
+/* POPUP PRIHLASENIE */
+
+.join-popup {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0,0,15,0.8);
+    backdrop-filter: blur(12px);
+
+    z-index: 5000;
+}
+
+.join-popup.active {
+    display: flex;
+}
+
+/* OKNO */
+
+.join-popup-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 430px;
+
+    padding: 55px 30px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #102b40,
+            #050816 80%
+        );
+
+    border: 1px solid #16e0e8;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 30px rgba(22,224,232,0.25),
+        inset 0 0 25px rgba(22,224,232,0.05);
+
+    animation: popupAppear 0.4s ease;
+}
+
+/* KRIZIK */
+
+.join-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+
+    background: none;
+    border: none;
+
+    color: #16e0e8;
+    font-size: 32px;
+
+    cursor: pointer;
+}
+
+.join-close:hover {
+    color: white;
+}
+
+/* TEXTY */
+
+.join-small {
+    color: #16e0e8;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.join-popup-content h2 {
+    color: white;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.join-description {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* TLACIDLO */
+
+.join-popup-button {
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 16px 35px;
+
+    background: rgba(22,224,232,0.08);
+
+    border: 1px solid #16e0e8;
+    border-radius: 10px;
+
+    color: #16e0e8;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    transition: 0.3s;
+}
+
+.join-popup-button:hover {
+    background: #16e0e8;
+    color: #050816;
+    box-shadow: 0 0 25px #16e0e8;
+}
+
+.join-note {
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ANIMACIA */
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
     </style>
 </head>
 
@@ -2406,5 +2549,36 @@ function toggleFAQ(button) {
     currentItem.classList.toggle("active");
 }
 </script>
+    
+<!-- AUTOMATICKE PRIHLASOVACIE OKNO -->
+
+<div class="join-popup" id="joinPopup">
+
+    <div class="join-popup-content">
+
+        <button class="join-close" onclick="closeJoinPopup()">
+            ×
+        </button>
+
+        <p class="join-small">JOIN OUR COMMUNITY</p>
+
+        <h2>EŠTE NIE SI SÚČASŤOU?</h2>
+
+        <p class="join-description">
+            Pridaj sa k nám a začni svoju cestu
+            za úspechom ešte dnes.
+        </p>
+
+        <a href="login.html" class="join-popup-button">
+            PRIDAŤ SA
+        </a>
+
+        <p class="join-note">
+            TVOJA BUDÚCNOSŤ ZAČÍNA TERAZ.
+        </p>
+
+    </div>
+
+</div>
 </body>
 </html>
