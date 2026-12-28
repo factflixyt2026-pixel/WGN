@@ -1,490 +1,630 @@
 <!DOCTYPE html>
 <html lang="sk">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WayGo | Account</title>
+<title>Prihlásenie | My Learning</title>
 
-    <style>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
 
-        body {
-            background: #080808;
-            color: white;
-            font-family: Arial, sans-serif;
-            overflow: hidden;
-        }
+    font-family: Arial, sans-serif;
+    color: white;
 
-        /* NAVBAR */
+    background:
+        radial-gradient(ellipse at center,
+        #102b40 0%, #050816 75%);
+}
 
-        header {
-            height: 75px;
-            padding: 0 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #222;
-        }
+/* LOGO */
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            letter-spacing: 5px;
-        }
+.logo {
+    position: fixed;
+    top: 30px;
+    right: 40px;
 
-        header a {
-            color: #aaa;
-            text-decoration: none;
-            font-size: 14px;
-        }
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-decoration: none;
 
-        header a:hover {
-            color: white;
-        }
+    text-shadow: 0 0 15px #16e0e8;
+}
 
-        /* SWIPE SYSTEM */
+/* LOGIN OKNO */
 
-        .viewport {
-            width: 100%;
-            height: calc(100dvh - 75px);
-            overflow-x: auto;
-            overflow-y: hidden;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-        }
+.auth-container {
+    width: 100%;
+    max-width: 450px;
 
-        .viewport::-webkit-scrollbar {
-            display: none;
-        }
+    padding: 40px 35px;
 
-        .track {
-            display: flex;
-            width: 200%;
-            height: 100%;
-        }
+    background: rgba(5, 8, 22, 0.85);
+    backdrop-filter: blur(20px);
 
-        .screen {
-            width: 50%;
-            flex: 0 0 50%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            scroll-snap-align: start;
-            padding: 20px;
-        }
+    border: 1px solid rgba(22,224,232,0.4);
+    border-radius: 20px;
 
-        /* FORM */
+    box-shadow: 0 0 35px rgba(22,224,232,0.12);
 
-        .box {
-            width: 100%;
-            max-width: 400px;
-            padding: 40px;
-            background: #111;
-            border: 1px solid #292929;
-            border-radius: 12px;
-            text-align: center;
-        }
+    text-align: center;
+}
 
-        .box h1 {
-            font-size: 34px;
-            letter-spacing: 7px;
-            margin-bottom: 12px;
-        }
+.auth-small {
+    color: #16e0e8;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
 
-        .subtitle {
-            color: #888;
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
+.auth-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
 
-        input {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 13px;
-            background: #080808;
-            border: 1px solid #333;
-            border-radius: 5px;
-            color: white;
-            outline: none;
-        }
+.auth-description {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
-        input:focus {
-            border-color: white;
-        }
+/* PREPINANIE */
 
-        button {
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
 
-        .main-btn {
-            width: 100%;
-            padding: 15px;
-            background: white;
-            color: black;
-            border: 1px solid white;
-            border-radius: 5px;
-        }
+.auth-tab {
+    flex: 1;
+    padding: 13px;
 
-        .main-btn:hover {
-            background: transparent;
-            color: white;
-        }
+    background: #101d32;
+    border: 1px solid #24415a;
+    border-radius: 8px;
 
-        /* SOCIAL LOGIN */
+    color: #94a3b8;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        .divider {
-            color: #777;
-            font-size: 11px;
-            margin: 25px 0;
-        }
+.auth-tab.active {
+    background: #16e0e8;
+    color: #050816;
+    border-color: #16e0e8;
+}
 
-        .social {
-            display: flex;
-            gap: 12px;
-        }
+/* FORMULAR */
 
-        .social button {
-            flex: 1;
-            padding: 13px;
-            background: transparent;
-            border: 1px solid #444;
-            border-radius: 5px;
-            color: white;
-        }
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
 
-        .social button:hover {
-            background: white;
-            color: black;
-        }
+.auth-form label {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
 
-        /* SWITCH */
+.auth-form input {
+    width: 100%;
+    padding: 15px;
 
-        .switch {
-            display: block;
-            margin-top: 25px;
-            color: #999;
-            font-size: 13px;
-            cursor: pointer;
-        }
+    background: #101d32;
+    border: 1px solid #24415a;
+    border-radius: 8px;
 
-        .switch:hover {
-            color: white;
-        }
+    color: white;
+    font-size: 14px;
+    outline: none;
 
-        /* FOOTER */
+    transition: 0.3s;
+}
 
-        footer {
-            position: fixed;
-            bottom: 15px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            color: #555;
-            font-size: 11px;
-            pointer-events: none;
-        }
+.auth-form input:focus {
+    border-color: #16e0e8;
+    box-shadow: 0 0 12px rgba(22,224,232,0.15);
+}
 
-        @media(max-width: 500px) {
+.auth-form input::placeholder {
+    color: #64748b;
+}
 
-            .box {
-                padding: 30px 22px;
-            }
+/* HLAVNE TLACIDLO */
 
-            header {
-                padding: 0 6%;
-            }
+.submit-button {
+    width: 100%;
+    padding: 16px;
 
-        }
+    margin-top: 5px;
 
-    </style>
+    background: #16e0e8;
+    border: none;
+    border-radius: 8px;
+
+    color: #050816;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    box-shadow: 0 0 25px #16e0e8;
+    transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ODDELENIE */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #24415a;
+}
+
+/* GOOGLE */
+
+.google-button {
+    width: 100%;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: white;
+    border: none;
+    border-radius: 8px;
+
+    color: #202124;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.google-button:hover {
+    background: #e8faff;
+    transform: translateY(-2px);
+}
+
+.google-button img {
+    width: 20px;
+    height: 20px;
+}
+
+/* SPRAVA */
+
+.auth-message {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.auth-message.success {
+    display: block;
+    color: #16e0e8;
+    background: rgba(22,224,232,0.1);
+}
+
+.auth-message.error {
+    display: block;
+    color: #ff8c9a;
+    background: rgba(255,60,90,0.1);
+}
+
+/* SPODOK */
+
+.auth-footer {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+
+    color: #16e0e8;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-shadow: 0 0 10px #16e0e8;
+}
+
+/* MOBIL */
+
+@media(max-width: 500px) {
+    .auth-container {
+        padding: 30px 20px;
+    }
+
+    .auth-title {
+        font-size: 27px;
+    }
+
+    .logo {
+        top: 18px;
+        right: 20px;
+        font-size: 18px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<a href="index.html" class="logo">LOGO</a>
 
-    <header>
+<div class="auth-container">
 
-        <div class="logo">WAYGO.</div>
+    <p class="auth-small">YOUR LEARNING JOURNEY</p>
 
-        <a href="index.html">← SPÄŤ NA WEB</a>
+    <h1 class="auth-title" id="authTitle">
+        VITAJ SPÄŤ
+    </h1>
 
-    </header>
+    <p class="auth-description" id="authDescription">
+        Prihlás sa a pokračuj vo svojej ceste za úspechom.
+    </p>
 
+    <!-- PREPINANIE -->
 
-    <!-- SWIPE VIEWPORT -->
+    <div class="auth-tabs">
 
-    <div class="viewport" id="viewport">
+        <button class="auth-tab active"
+                id="loginTab"
+                type="button"
+                onclick="switchAuth('login')">
+            PRIHLÁSENIE
+        </button>
 
-        <div class="track">
-
-
-            <!-- LOGIN SCREEN -->
-
-            <section class="screen">
-
-                <div class="box">
-
-                    <h1>WELCOME.</h1>
-
-                    <p class="subtitle">
-                        Vitaj späť vo WayGo.
-                    </p>
-
-                    <form id="loginForm">
-
-                        <input
-                            type="email"
-                            placeholder="Emailová adresa"
-                            required
-                        >
-
-                        <input
-                            type="password"
-                            placeholder="Heslo"
-                            required
-                        >
-
-                        <button class="main-btn" type="submit">
-                            PRIHLÁSIŤ SA
-                        </button>
-
-                    </form>
-
-                    <div class="divider">
-                        ALEBO POKRAČUJ POMOCOU
-                    </div>
-                    <div class="social">
-                    <button type="button" onclick="socialLogin('google')">Pokračovať cez Google</button>
-                </div>
-                    <a class="switch" onclick="goToRegister()">
-                        Nemáš účet? <b>Registruj sa →</b>
-                    </a>
-
-                </div>
-
-            </section>
-
-
-            <!-- REGISTER SCREEN -->
-
-            <section class="screen">
-
-                <div class="box">
-
-                    <h1>JOIN US.</h1>
-
-                    <p class="subtitle">
-                        Vytvor si svoj WayGo účet.
-                    </p>
-
-                    <form id="registerForm">
-
-                        <input
-                            type="text"
-                            placeholder="Meno"
-                            required
-                        >
-
-                        <input
-                            type="email"
-                            placeholder="Emailová adresa"
-                            required
-                        >
-
-                        <input
-                            type="password"
-                            placeholder="Heslo"
-                            minlength="6"
-                            required
-                        >
-
-                        <input
-                            type="password"
-                            placeholder="Potvrď heslo"
-                            required
-                        >
-
-                        <button class="main-btn" type="submit">
-                            VYTVORIŤ ÚČET
-                        </button>
-
-                    </form>
-
-                    <div class="divider">
-                        ALEBO SA ZAREGISTRUJ POMOCOU
-                    </div>
-                        <div class="social">
-    <button type="button" onclick="socialLogin('google')">
-        Pokračovať cez Google
-    </button>
-</div>
-                    <a class="switch" onclick="goToLogin()">
-                        Už máš účet? <b>Prihlás sa →</b>
-                    </a>
-
-                </div>
-
-            </section>
-
-
-        </div>
+        <button class="auth-tab"
+                id="registerTab"
+                type="button"
+                onclick="switchAuth('register')">
+            REGISTRÁCIA
+        </button>
 
     </div>
 
+    <!-- FORMULAR -->
 
-    <!-- FOOTER -->
+    <form class="auth-form" id="authForm">
 
-    <footer>
-        © 2026 WAYGO. ALL RIGHTS RESERVED.
-    </footer>
+        <div id="nameField" hidden>
+            <label for="name">MENO</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Tvoje meno"
+                autocomplete="name"
+            >
+        </div>
 
-<!-- Supabase knižnica -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <div>
+            <label for="email">E-MAIL</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Zadaj svoj e-mail"
+                autocomplete="email"
+                required
+            >
+        </div>
 
-<!-- Supabase inicializácia -->
-<script>
+        <div>
+            <label for="password">HESLO</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Zadaj svoje heslo"
+                autocomplete="current-password"
+                minlength="6"
+                required
+            >
+        </div>
 
-const SUPABASE_URL = "https://qtvkhvbchayzpgytuygd.supabase.co";
+        <button class="submit-button" id="submitButton">
+            PRIHLÁSIŤ SA
+        </button>
 
-const SUPABASE_KEY = "sb_publishable_6G1x1rdmJ11UdIISMLtJ9A_YzNmW6Ao";
+    </form>
 
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-const viewport = document.getElementById("viewport");
+    <div class="auth-divider">ALEBO</div>
 
-// SWIPE
+    <!-- GOOGLE -->
 
-function goToRegister() {
-    viewport.scrollTo({
-        left: viewport.clientWidth,
-        behavior: "smooth"
-    });
+    <button class="google-button" id="googleButton">
+
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt=""
+        >
+
+        Pokračovať cez Google
+
+    </button>
+
+    <div class="auth-message" id="authMessage"></div>
+
+    <a href="index.html" class="back-link">
+        ← SPÄŤ NA DOMOVSKÚ STRÁNKU
+    </a>
+
+    <p class="auth-footer">
+        FUTURE STARTS WITH YOU.
+    </p>
+
+</div>
+
+<!-- FIREBASE AUTHENTICATION -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    updateProfile
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+
+/* SEM VLOZ SVOJE FIREBASE UDAJE */
+
+<script type="module">
+    apiKey: "AIzaSyDtt73BY2AhGXdn2LdBkLiv68Tthzfsl0E",
+    authDomain: "waygo-ef248.firebaseapp.com",
+    projectId: "waygo-ef248",
+    storageBucket: "waygo-ef248.firebasestorage.app",
+    messagingSenderId: "319573453917",
+    appId: "1:319573453917:web:2eca2e82f4b5628bedf1b4",
+    measurementId: "G-NJCN1F46NW"
+/* INICIALIZACIA */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const googleProvider = new GoogleAuthProvider();
+
+
+/* ELEMENTY */
+
+const form = document.getElementById("authForm");
+const message = document.getElementById("authMessage");
+const submitButton = document.getElementById("submitButton");
+
+let currentMode = "login";
+
+
+/* PREPINANIE LOGIN / REGISTER */
+
+window.switchAuth = function(mode) {
+
+    currentMode = mode;
+
+    const register = mode === "register";
+
+    document.getElementById("authTitle").textContent =
+        register ? "VYTVOR SI ÚČET" : "VITAJ SPÄŤ";
+
+    document.getElementById("authDescription").textContent =
+        register
+        ? "Pridaj sa k nám a začni svoju cestu za úspechom."
+        : "Prihlás sa a pokračuj vo svojej ceste za úspechom.";
+
+    document.getElementById("nameField").hidden = !register;
+
+    document.getElementById("name").required = register;
+
+    document.getElementById("password").autocomplete =
+        register ? "new-password" : "current-password";
+
+    submitButton.textContent =
+        register ? "VYTVORIŤ ÚČET" : "PRIHLÁSIŤ SA";
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", !register);
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", register);
+
+    message.className = "auth-message";
+    message.textContent = "";
+};
+
+
+/* SPRAVY */
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+    message.className = "auth-message " + type;
+
 }
 
-function goToLogin() {
-    viewport.scrollTo({
-        left: 0,
-        behavior: "smooth"
-    });
-}
 
-// LOGIN
+/* EMAIL PRIHLASENIE / REGISTRACIA */
 
-document.getElementById("loginForm")
-.addEventListener("submit", async function(e) {
+form.addEventListener("submit", async (event) => {
 
-    e.preventDefault();
+    event.preventDefault();
 
-    const inputs = this.querySelectorAll("input");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const name = document.getElementById("name").value.trim();
 
-    const email = inputs[0].value.trim();
-    const password = inputs[1].value;
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-    });
-
-    if (error) {
-        alert(error.message);
-        return;
-    }
-
-    if (data.session) {
-        window.location.href = "home.html";
-    }
-
-});
-
-// REGISTER
-
-document.getElementById("registerForm")
-.addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    const inputs = this.querySelectorAll("input");
-
-    const name = inputs[0].value.trim();
-    const email = inputs[1].value.trim();
-    const password = inputs[2].value;
-    const confirmPassword = inputs[3].value;
-
-    if (password !== confirmPassword) {
-        alert("Heslá sa nezhodujú!");
-        return;
-    }
-
-    const { data, error } = await supabase.auth.signUp({
-
-        email,
-        password,
-
-        options: {
-            data: {
-                full_name: name
-            },
-            emailRedirectTo: window.location.origin + "/main.html"
-        }
-
-    });
-
-    if (error) {
-        alert(error.message);
-        return;
-    }
-
-    if (data.session) {
-        window.location.href = "main.html";
-    } else {
-        alert("Registrácia úspešná! Skontroluj svoj email a potvrď účet.");
-    }
-
-});
-
-// GOOGLE A APPLE
-
-
-async function socialLogin(provider) {
+    submitButton.disabled = true;
 
     try {
 
-        console.log("Spúšťam:", provider);
+        if (currentMode === "register") {
 
-        const { data, error } = await supabase.auth.signInWithOAuth({
-            provider: provider,
-            options: {
-                redirectTo: window.location.origin + "/home.html"
+            if (!name) {
+                throw new Error("Zadaj svoje meno.");
             }
-        });
 
-        if (error) {
-            console.error(error);
-            alert(error.message);
-            return;
+            const result = await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            await updateProfile(result.user, {
+                displayName: name
+            });
+
+            showMessage(
+                "Registrácia prebehla úspešne! Vitaj medzi nami.",
+                "success"
+            );
+
+        } else {
+
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            showMessage(
+                "Úspešne si sa prihlásil/a!",
+                "success"
+            );
+
         }
 
     } catch (error) {
 
-        console.error(error);
-        alert("Chyba pri prihlasovaní: " + error.message);
+        showMessage(getErrorMessage(error), "error");
+
+    } finally {
+
+        submitButton.disabled = false;
 
     }
 
+});
+
+
+/* GOOGLE PRIHLASENIE */
+
+document.getElementById("googleButton")
+.addEventListener("click", async () => {
+
+    try {
+
+        const result = await signInWithPopup(
+            auth,
+            googleProvider
+        );
+
+        showMessage(
+            "Úspešne si prihlásený/á cez Google!",
+            "success"
+        );
+
+    } catch (error) {
+
+        showMessage(getErrorMessage(error), "error");
+
+    }
+
+});
+
+
+/* CHYBOVE SPRAVY */
+
+function getErrorMessage(error) {
+
+    const errors = {
+        "auth/email-already-in-use":
+            "Tento e-mail už má vytvorený účet.",
+
+        "auth/invalid-email":
+            "Zadaj platnú e-mailovú adresu.",
+
+        "auth/weak-password":
+            "Heslo je príliš slabé.",
+
+        "auth/invalid-credential":
+            "Nesprávny e-mail alebo heslo.",
+
+        "auth/popup-closed-by-user":
+            "Google prihlasovanie bolo zatvorené.",
+
+        "auth/popup-blocked":
+            "Prehliadač zablokoval prihlasovacie okno.",
+
+        "auth/unauthorized-domain":
+            "Táto doména nie je povolená vo Firebase.",
+
+        "auth/network-request-failed":
+            "Skontroluj internetové pripojenie."
+    };
+
+    return errors[error.code] ||
+        error.message ||
+        "Nastala chyba. Skús to znova.";
+
 }
+
 </script>
 
 </body>
