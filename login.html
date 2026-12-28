@@ -531,10 +531,11 @@ form.addEventListener("submit", async (event) => {
             });
 
             showMessage(
-                "Registrácia prebehla úspešne! Vitaj medzi nami.",
-                "success"
-            );
+    "Registrácia prebehla úspešne! Vitaj medzi nami.",
+    "success"
+);
 
+window.location.href = "main.html";
         } else {
 
             await signInWithEmailAndPassword(
@@ -544,10 +545,11 @@ form.addEventListener("submit", async (event) => {
             );
 
             showMessage(
-                "Úspešne si sa prihlásil/a!",
-                "success"
-            );
+    "Úspešne si sa prihlásil/a!",
+    "success"
+);
 
+window.location.href = "home.html";
         }
 
     } catch (error) {
