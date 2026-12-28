@@ -2549,6 +2549,45 @@ function toggleFAQ(button) {
 
     currentItem.classList.toggle("active");
 }
+    
+/* AUTOMATICKE ZOBRAZENIE POPUPU */
+
+const joinPopup = document.getElementById("joinPopup");
+
+let popupTimer;
+
+function showJoinPopup() {
+
+    joinPopup.classList.add("active");
+
+}
+
+function closeJoinPopup() {
+
+    joinPopup.classList.remove("active");
+
+}
+
+// Prve zobrazenie po 30 sekundach
+popupTimer = setInterval(showJoinPopup, 30000);
+
+// Zatvorenie kliknutim mimo okna
+joinPopup.addEventListener("click", function(event) {
+
+    if (event.target === joinPopup) {
+        closeJoinPopup();
+    }
+
+});
+
+// Zatvorenie klavesou ESC
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeJoinPopup();
+    }
+
+});
 </script>
     
 <!-- AUTOMATICKE PRIHLASOVACIE OKNO -->
