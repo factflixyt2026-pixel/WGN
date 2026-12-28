@@ -1,1030 +1,1555 @@
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA — Moderný web</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduScroll</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #080b14;
-    color: white;
-    overflow-x: hidden;
-}
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
 
-header {
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #111827;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* OBRAZOVKY */
+        section {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 100px 20px 20px;
+        }
+
+        section h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            font-size: 20px;
+        }
+
+        /* FARBY OBRAZOVIEK */
+        #screen1 {
+            background: #1e293b;
+        }
+
+        #screen2 {
+            background: #334155;
+        }
+
+        #screen3 {
+            background: #0369a1;
+        }
+
+        #screen4 {
+            background: #0f766e;
+        }
+
+        #screen5 {
+            background: #7c3aed;
+        }
+
+        #screen6 {
+            background: #be123c;
+        }
+
+        /* MOBILNÉ ZOBRAZENIE */
+        @media (max-width: 600px) {
+            nav {
+                gap: 12px;
+                height: 60px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section h1 {
+                font-size: 35px;
+            }
+
+            section p {
+                font-size: 16px;
+            }
+        }
+        
+/* FUTURISTIC NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 15px;
+    left: 3%;
+    width: 94%;
+    height: 75px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    background: rgba(8,11,20,0.9);
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(15px);
+
+    padding: 0 30px;
+
+    background: rgba(5, 8, 22, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(22, 224, 232, 0.35);
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 15px rgba(22, 224, 232, 0.12),
+        inset 0 0 15px rgba(22, 224, 232, 0.04);
+
+    z-index: 1000;
 }
 
-.logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: #8b5cf6;
+/* LEFT SIDE */
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
 }
 
-nav a {
-    color: #ccc;
+/* HAMBURGER */
+
+.hamburger {
+    background: transparent;
+    border: 1px solid #16e0e8;
+    border-radius: 10px;
+
+    color: #16e0e8;
+    font-size: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hamburger:hover {
+    background: #16e0e8;
+    color: #050816;
+    box-shadow: 0 0 20px #16e0e8;
+}
+
+/* JOIN BUTTON */
+
+.join-button {
+    color: #16e0e8;
     text-decoration: none;
-    margin-left: 30px;
-    transition: .3s;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    padding: 13px 22px;
+
+    border: 1px solid #16e0e8;
+    border-radius: 8px;
+
+    background: rgba(22, 224, 232, 0.07);
+
+    transition: 0.3s;
 }
 
-nav a:hover {
-    color: #a78bfa;
+.join-button:hover {
+    background: #16e0e8;
+    color: #050816;
+    box-shadow: 0 0 25px #16e0e8;
 }
 
-.hero {
-    min-height: 100vh;
+/* LOGO */
+
+.nav-right .logo {
+    color: white;
+    text-decoration: none;
+
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 4px;
+
+    text-shadow: 0 0 15px #16e0e8;
+}
+
+.nav-right .logo:hover {
+    color: #16e0e8;
+}
+
+/* SIDE MENU */
+
+.side-menu {
+    position: fixed;
+    top: 100px;
+    left: -300px;
+
+    width: 260px;
+    height: calc(100vh - 115px);
+
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 20px 60px;
-    background:
-        radial-gradient(circle at 50% 40%, #38206a 0%, transparent 45%),
-        #080b14;
+    gap: 25px;
+
+    padding: 35px 25px;
+
+    background: rgba(5, 8, 22, 0.95);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(22, 224, 232, 0.4);
+    border-radius: 15px;
+
+    box-shadow: 0 0 25px rgba(22, 224, 232, 0.15);
+
+    transition: 0.4s ease;
+    z-index: 999;
 }
 
-.tag {
-    padding: 10px 20px;
-    border: 1px solid #7044c7;
-    border-radius: 30px;
-    color: #c4b5fd;
+.side-menu.active {
+    left: 3%;
+}
+
+.side-menu a {
+    color: #c5faff;
+    text-decoration: none;
+
+    font-size: 16px;
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.side-menu a:hover {
+    color: #16e0e8;
+    text-shadow: 0 0 12px #16e0e8;
+    transform: translateX(8px);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 15px;
+        height: 65px;
+    }
+
+    .nav-left {
+        gap: 12px;
+    }
+
+    .join-button {
+        font-size: 10px;
+        padding: 11px 12px;
+        letter-spacing: 1px;
+    }
+
+    .nav-right .logo {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .side-menu {
+        top: 90px;
+    }
+}
+
+/* PRVA OBRAZOVKA */
+
+#screen1 {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #102b40 0%,
+            #050816 70%
+        );
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* OBSAH */
+
+.hero-content {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+/* MALY NADPIS */
+
+.hero-small {
+    color: #16e0e8;
+    font-size: 13px;
+    letter-spacing: 6px;
     margin-bottom: 30px;
 }
 
-.hero h1 {
-    font-size: clamp(42px, 7vw, 85px);
-    max-width: 900px;
-    line-height: 1.1;
-}
+/* OKNO PRE SLOVA */
 
-.gradient {
-    background: linear-gradient(90deg, #a78bfa, #38bdf8);
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-.hero p {
-    color: #aaa;
-    max-width: 600px;
-    line-height: 1.8;
-    margin: 25px 0 35px;
-    font-size: 18px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 16px 30px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.primary {
-    background: linear-gradient(90deg,#7c3aed,#2563eb);
-    color: white;
-}
-
-.secondary {
-    border: 1px solid #444;
-    color: white;
-    margin-left: 10px;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px #7c3aed44;
-}
-
-section {
-    padding: 100px 8%;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.section-desc {
-    text-align: center;
-    color: #999;
-    margin-bottom: 55px;
-}
-
-
-/* DRUHÁ OBRAZOVKA */
-
-#sluzby {
-    background: #080b14;
-    text-align: center;
-    gap: 35px;
-}
-
-#sluzby .section-title {
-    font-size: clamp(38px, 6vw, 65px);
-    margin-bottom: 0;
-}
-
-#sluzby .section-desc {
-    margin-bottom: 15px;
-}
-
-/* KARTIČKY */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    width: 100%;
-    max-width: 1050px;
-    margin: 0 auto;
-}
-
-.flip-card {
-    height: 390px;
-    perspective: 1000px;
-    cursor: pointer;
-}
-
-.flip-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
-}
-
-.flip-card:hover .flip-inner,
-.flip-card.flipped .flip-inner {
-    transform: rotateY(180deg);
-}
-
-.flip-front,
-.flip-back {
-    position: absolute;
-    inset: 0;
-    border-radius: 22px;
-    border: 1px solid #7044c7;
-    background: linear-gradient(145deg, #17132c, #101827);
-    box-shadow: 0 0 30px #8b5cf622;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-}
-
-.flip-front {
-    gap: 25px;
-}
-
-.flip-front h3 {
-    font-size: 25px;
-    color: white;
-}
-
-.flip-back {
-    transform: rotateY(180deg);
-    align-items: flex-start;
-    text-align: left;
-}
-
-.flip-back h3 {
-    color: #c4b5fd;
-    margin-bottom: 20px;
-    font-size: 23px;
-}
-
-.flip-back ul {
-    list-style: none;
-    color: #ccc;
-    line-height: 2.4;
-}
-
-.flip-back li::before {
-    content: "✦ ";
-    color: #a78bfa;
-}
-
-/* IKONKY */
-
-.card-icon {
-    width: 75px;
-    height: 75px;
-    color: #a78bfa;
-}
-
-.card-icon svg {
-    width: 100%;
-    height: 100%;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-@media(max-width:700px) {
-    .cards {
-        gap: 10px;
-    }
-
-    .flip-card {
-        height: 300px;
-    }
-
-    .flip-front,
-    .flip-back {
-        padding: 12px;
-        border-radius: 15px;
-    }
-
-    .flip-front h3 {
-        font-size: 17px;
-    }
-
-    .card-icon {
-        width: 50px;
-        height: 50px;
-    }
-
-    .flip-back h3 {
-        font-size: 16px;
-    }
-
-    .flip-back ul {
-        font-size: 11px;
-        line-height: 2;
-    }
-}
-
-@media(max-width:380px) {
-    .flip-card {
-        height: 260px;
-    }
-
-    .flip-front h3 {
-        font-size: 14px;
-    }
-}
-.about {
-    background: #0d1220;
-    text-align: center;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-    color: #aaa;
-    line-height: 1.9;
-    font-size: 17px;
-}
-
-.cta {
-    text-align: center;
-    background: radial-gradient(circle at center,#28184b,#080b14 70%);
-}
-
-.cta h2 {
-    font-size: clamp(30px,5vw,50px);
-    margin-bottom: 20px;
-}
-
-.cta p {
-    color: #aaa;
-    margin-bottom: 35px;
-}
-
-footer {
-    padding: 35px;
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #222;
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: .8s;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.menu-btn {
-    display: none;
-    font-size: 27px;
-    color: white;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-@media(max-width:700px) {
-    nav {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: #101525;
-        padding: 25px;
-        flex-direction: column;
-    }
-
-    nav.active {
-        display: flex;
-    }
-
-    nav a {
-        margin: 12px 0;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .secondary {
-        margin: 12px 0 0;
-    }
-}
-html {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-}
-
-body {
-    overflow-y: auto;
-    height: 100vh;
-}
-
-section {
-    min-height: 100vh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-/* VIDEO POZADIE PRVEJ OBRAZOVKY */
-.hero {
-    position: relative;
+.word-window {
+    height: 110px;
     overflow: hidden;
-    isolation: isolate;
-    background: #080b14;
-}
-
-.hero video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.68);
-    z-index: -1;
-}
-
-/* OBSAH HERO */
-.hero-content {
-    position: relative;
-    z-index: 1;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
 }
 
+/* ANIMOVANE SLOVA */
 
-/* 3D OTOČNÝ OBDĹŽNIK */
-
-.cube-scene {
-    width: 280px;
-    height: 180px;
-    perspective: 900px;
-    margin: 35px auto;
+.word-slider {
+    display: flex;
+    flex-direction: column;
+    animation: wordMove 12s infinite;
 }
 
-.cube {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.9s cubic-bezier(.2,.8,.2,1);
-}
-
-.cube-face {
-    position: absolute;
-    inset: 0;
+.word-slider span {
+    height: 110px;
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background: rgba(20,15,40,0.75);
-    border: 1px solid #a78bfa;
-    border-radius: 14px;
-    box-shadow: 0 0 35px #8b5cf644;
-    backdrop-filter: blur(10px);
+    font-size: clamp(35px, 7vw, 85px);
+    font-weight: 900;
+    letter-spacing: 5px;
 
-    color: white;
-    font-size: 30px;
-    font-weight: 800;
+    color: #ffffff;
 
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    text-shadow:
+        0 0 10px #16e0e8,
+        0 0 30px rgba(22, 224, 232, 0.6);
 }
 
-/* PREDNÁ STRANA */
-.cube-front {
-    transform: translateZ(90px);
+/* POHYB ZHORA NADOL */
+
+@keyframes wordMove {
+
+    0%, 15% {
+        transform: translateY(0);
+    }
+
+    20%, 35% {
+        transform: translateY(-110px);
+    }
+
+    40%, 55% {
+        transform: translateY(-220px);
+    }
+
+    60%, 75% {
+        transform: translateY(-330px);
+    }
+
+    80%, 100% {
+        transform: translateY(-440px);
+    }
 }
 
-/* HORNÁ STRANA */
-.cube-right {
-    transform: rotateX(90deg) translateZ(90px);
-}
+/* POPIS */
 
-/* ZADNÁ STRANA */
-.cube-back {
-    transform: rotateX(180deg) translateZ(90px);
-}
-
-/* SPODNÁ STRANA */
-.cube-left {
-    transform: rotateX(-90deg) translateZ(90px);
+.hero-description {
+    margin-top: 35px;
+    color: #94a3b8;
+    font-size: 17px;
+    letter-spacing: 2px;
+    line-height: 1.8;
 }
 
 /* MOBIL */
-@media(max-width:600px) {
-    .cube-scene {
-        width: 250px;
-        height: 160px;
+
+@media (max-width: 600px) {
+
+    .word-window {
+        height: 80px;
     }
 
-    .cube-face {
-        font-size: 25px;
+    .word-slider span {
+        height: 80px;
+        letter-spacing: 2px;
     }
 
-    .cube-front {
-        transform: translateZ(80px);
+    @keyframes wordMove {
+        0%, 15% {
+            transform: translateY(0);
+        }
+
+        20%, 35% {
+            transform: translateY(-80px);
+        }
+
+        40%, 55% {
+            transform: translateY(-160px);
+        }
+
+        60%, 75% {
+            transform: translateY(-240px);
+        }
+
+        80%, 100% {
+            transform: translateY(-320px);
+        }
     }
 
-    .cube-right {
-        transform: rotateX(90deg) translateZ(80px);
+    .hero-small {
+        font-size: 10px;
+        letter-spacing: 3px;
     }
 
-    .cube-back {
-        transform: rotateX(180deg) translateZ(80px);
-    }
-
-    .cube-left {
-        transform: rotateX(-90deg) translateZ(80px);
+    .hero-description {
+        font-size: 13px;
     }
 }
 
+/* VIDEO POZADIE */
+
+#screen1 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #050816;
+}
+
+/* VIDEO */
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: -2;
+}
+
+/* TMAVY FILTER NAD VIDEOM */
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(5, 8, 22, 0.75),
+        rgba(5, 8, 22, 0.45),
+        rgba(5, 8, 22, 0.85)
+    );
+
+    z-index: -1;
+}
+
+/* TEXT NAD VIDEOM */
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+
 /* SCROLL INDICATOR */
 
-.scroll-hint {
+.scroll-indicator {
     position: absolute;
-    bottom: 30px;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
 
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 
-    padding: 12px 20px;
-    border-radius: 30px;
+    color: #16e0e8;
+    cursor: pointer;
 
-    background: rgba(15, 15, 30, 0.65);
-    border: 1px solid rgba(167,139,250,0.35);
-    backdrop-filter: blur(12px);
-
-    color: #ddd;
-    font-size: 10px;
-    letter-spacing: 2px;
-    white-space: nowrap;
-
-    opacity: 1;
-    transition: opacity 1.2s ease;
     z-index: 5;
+
+    animation:
+        arrowMove 1.5s ease-in-out infinite,
+        fadeAway 1.5s ease 5s forwards;
 }
 
-.scroll-hint.hidden {
-    opacity: 0;
-    pointer-events: none;
+.scroll-indicator span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #16e0e8;
 }
 
 .scroll-arrow {
-    color: #a78bfa;
-    font-size: 19px;
-    animation: arrowMove 1.2s infinite ease-in-out;
+    font-size: 35px;
+    line-height: 1;
+    text-shadow: 0 0 15px #16e0e8;
 }
 
 @keyframes arrowMove {
     0%, 100% {
-        transform: translateY(-2px);
+        translate: 0 0;
     }
 
     50% {
-        transform: translateY(5px);
+        translate: 0 10px;
     }
 }
 
-@media(max-width:600px) {
-    .scroll-hint {
-        font-size: 9px;
-        bottom: 20px;
-        padding: 10px 16px;
+@keyframes fadeAway {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+/* POHYB SIPKY */
+
+@keyframes arrowMove {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 10px;
     }
 }
 
-/* TRETIA OBRAZOVKA - NOVA V CISLACH */
+/* POSTUPNE VYBLEDNUTIE */
 
-#onas {
-    min-height: 100vh;
-    height: 100vh;
-    padding: 105px 8% 25px;
-    background: #0d1220;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
+@keyframes fadeAway {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* OBRAZOVKA 2 */
+
+#screen2 {
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #102b40 0%,
+            #050816 75%
+        );
     overflow: hidden;
 }
 
-#onas .stats-heading {
-    text-align: center;
-    margin-bottom: 5px;
-}
-
-#onas .section-title {
-    font-size: clamp(27px, 4vw, 42px);
-    margin-bottom: 8px;
-}
-
-#onas .section-desc {
-    font-size: 14px;
-    margin-bottom: 0;
-}
-
-.stats-tag {
-    display: inline-block;
-    color: #c4b5fd;
-    border: 1px solid #7044c7;
-    border-radius: 30px;
-    padding: 7px 17px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.stats-container {
+.learning-content {
     width: 100%;
-    max-width: 850px;
+    max-width: 1150px;
+    padding: 20px;
+    text-align: center;
+}
+
+.learning-small {
+    color: #16e0e8;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.learning-title {
+    color: white;
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(22,224,232,0.5);
+}
+
+.learning-line {
+    width: 70px;
+    height: 3px;
+    background: #16e0e8;
+    margin: 25px auto 50px;
+    box-shadow: 0 0 15px #16e0e8;
+}
+
+/* KARTICKY */
+
+.learning-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.learning-card {
+    min-height: 230px;
+
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-.stat-card {
-    position: relative;
-    min-height: 115px;
-    width: 100%;
-    display: flex;
+    justify-content: center;
     align-items: center;
     gap: 25px;
-    padding: 15px 28px;
-    overflow: hidden;
 
-    background: linear-gradient(
-        110deg,
-        #17132c,
-        #111827
-    );
+    padding: 30px 15px;
 
-    border: 1px solid #343052;
-    border-radius: 20px;
+    background: rgba(16, 29, 50, 0.65);
+    backdrop-filter: blur(15px);
 
-    box-shadow: 0 0 25px #8b5cf611;
-    transition: .3s;
+    border: 1px solid rgba(22,224,232,0.35);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 20px rgba(22,224,232,0.05),
+        inset 0 0 20px rgba(22,224,232,0.03);
+
+    transition: 0.35s ease;
 }
 
-.stat-card:hover {
-    transform: translateX(6px);
-    border-color: #8b5cf6;
-    box-shadow: 0 0 25px #8b5cf633;
+/* IKONY */
+
+.card-icon {
+    width: 75px;
+    height: 75px;
+
+    fill: none;
+    stroke: #16e0e8;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 8px #16e0e8);
 }
 
-.stat-icon {
-    width: 55px;
-    height: 55px;
-    min-width: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #a78bfa;
-    background: #8b5cf622;
-    border-radius: 15px;
+/* TEXT KARTICIEK */
+
+.learning-card h2 {
+    color: white;
+    font-size: 19px;
+    letter-spacing: 2px;
 }
 
-.stat-icon svg {
-    width: 28px;
-    height: 28px;
-    stroke-width: 1.6;
+/* HOVER EFEKT */
+
+.learning-card:hover {
+    transform: translateY(-10px);
+
+    border-color: #16e0e8;
+
+    box-shadow:
+        0 0 25px rgba(22,224,232,0.25),
+        inset 0 0 20px rgba(22,224,232,0.08);
 }
 
-.stat-info {
-    text-align: left;
-    z-index: 1;
+.learning-card:hover .card-icon {
+    filter: drop-shadow(0 0 15px #16e0e8);
 }
 
-.stat-number {
-    font-size: 32px;
-    font-weight: bold;
-    color: #a78bfa;
-    margin-bottom: 2px;
-}
+/* SPODNY TEXT */
 
-.stat-info h3 {
-    font-size: 16px;
-    margin-bottom: 4px;
-}
-
-.stat-info p {
-    color: #999;
-    font-size: 12px;
-}
-
-.stat-decoration {
-    position: absolute;
-    right: 25px;
-    font-size: 65px;
-    font-weight: bold;
-    color: #ffffff08;
+.learning-bottom {
+    margin-top: 45px;
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 4px;
 }
 
 /* MOBIL */
 
-@media(max-width: 600px) {
+@media (max-width: 600px) {
 
-    #onas {
-        padding: 90px 5% 20px;
+    .learning-cards {
+        grid-template-columns: 1fr;
         gap: 15px;
     }
 
-    #onas .section-title {
-        font-size: 27px;
+    .learning-card {
+        min-height: 140px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 20px 30px;
+        gap: 25px;
     }
 
-    #onas .section-desc {
-        font-size: 12px;
+    .card-icon {
+        width: 55px;
+        height: 55px;
     }
 
-    .stats-container {
-        gap: 10px;
+    .learning-card h2 {
+        font-size: 16px;
     }
 
-    .stat-card {
-        min-height: 105px;
-        padding: 12px 15px;
-        gap: 13px;
-        border-radius: 16px;
+    .learning-line {
+        margin-bottom: 25px;
     }
 
-    .stat-icon {
-        width: 43px;
-        height: 43px;
-        min-width: 43px;
-    }
-
-    .stat-icon svg {
-        width: 23px;
-        height: 23px;
-    }
-
-    .stat-number {
-        font-size: 27px;
-    }
-
-    .stat-info h3 {
-        font-size: 14px;
-    }
-
-    .stat-info p {
-        font-size: 10px;
-        line-height: 1.4;
-    }
-
-    .stat-decoration {
-        right: 12px;
-        font-size: 45px;
+    .learning-bottom {
+        margin-top: 25px;
     }
 }
 
-/* POSLEDNA OBRAZOVKA */
+/* 3D FLIP KARTICKY */
 
-.final-screen {
+.learning-card {
+    height: 260px;
+    perspective: 1000px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+}
+
+.card-inner {
     position: relative;
-    min-height: 100vh;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.learning-card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* PREDNA A ZADNA STRANA */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 15px;
+
+    background: rgba(16, 29, 50, 0.88);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(22, 224, 232, 0.4);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 20px rgba(22,224,232,0.08),
+        inset 0 0 20px rgba(22,224,232,0.04);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+    gap: 25px;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    gap: 12px;
+    border-color: #16e0e8;
+    box-shadow: 0 0 25px rgba(22,224,232,0.2);
+}
+
+/* IKONY */
+
+.card-icon {
+    width: 75px;
+    height: 75px;
+
+    fill: none;
+    stroke: #16e0e8;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 8px #16e0e8);
+}
+
+/* NADPISY */
+
+.card-front h2,
+.card-back h2 {
+    color: white;
+    font-size: 19px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* TEMY */
+
+.card-back ul {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0;
+    width: 100%;
+}
+
+.card-back li {
+    color: #c5faff;
+    font-size: 14px;
+    text-align: center;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(22,224,232,0.15);
+}
+
+.topic-line {
+    width: 45px;
+    height: 2px;
+    background: #16e0e8;
+    box-shadow: 0 0 10px #16e0e8;
+}
+
+/* POKYN NA KLIKNUTIE */
+
+.card-hint {
+    color: #16e0e8;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* HOVER */
+
+.learning-card:hover .card-front,
+.learning-card:hover .card-back {
+    border-color: #16e0e8;
+    box-shadow: 0 0 25px rgba(22,224,232,0.25);
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+
+    #screen2 {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 35px;
+    }
+
+    .learning-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .learning-card {
+        height: 180px;
+    }
+
+    .card-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .card-front {
+        gap: 12px;
+    }
+
+    .card-back {
+        gap: 5px;
+    }
+
+    .card-back li {
+        padding: 4px 0;
+        font-size: 13px;
+    }
+
+    .card-front h2,
+    .card-back h2 {
+        font-size: 16px;
+    }
+}
+
+/* OBRAZOVKA 3 */
+
+#screen3 {
+    position: relative;
     overflow: hidden;
+
     background:
         radial-gradient(
             ellipse at center,
-            #30205b 0%,
-            #111020 45%,
-            #080b14 80%
+            #102b40 0%,
+            #050816 75%
         );
+}
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.stats-content {
+    width: 100%;
+    max-width: 950px;
+    padding: 20px;
     text-align: center;
-    padding: 100px 20px 40px;
 }
 
-.final-content {
-    max-width: 800px;
-    position: relative;
-    z-index: 2;
-}
-
-.final-tag {
-    display: inline-block;
-    padding: 9px 20px;
-    border: 1px solid #7044c7;
-    border-radius: 30px;
-    color: #c4b5fd;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-}
-
-.final-content h2 {
-    font-size: clamp(38px, 7vw, 75px);
+.stats-small {
+    color: #16e0e8;
+    font-size: 12px;
+    letter-spacing: 5px;
     margin-bottom: 15px;
 }
 
-.final-content h3 {
-    font-size: clamp(20px, 3vw, 32px);
-    margin-bottom: 22px;
+.stats-title {
+    color: white;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(22,224,232,0.5);
 }
 
-.final-content p {
-    color: #aaa;
+.stats-line {
+    width: 65px;
+    height: 3px;
+    background: #16e0e8;
+    margin: 20px auto 30px;
+    box-shadow: 0 0 15px #16e0e8;
+}
+
+/* ZOZNAM OBDLZNIKOV */
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* JEDNOTLIVE KARTY */
+
+.stats-card {
+    width: 100%;
+    min-height: 125px;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 20px 30px;
+
+    background: rgba(16, 29, 50, 0.75);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(22,224,232,0.4);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 20px rgba(22,224,232,0.05),
+        inset 0 0 20px rgba(22,224,232,0.03);
+
+    transition: 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateX(8px);
+    border-color: #16e0e8;
+    box-shadow: 0 0 25px rgba(22,224,232,0.2);
+}
+
+/* CISLO */
+
+.stats-number {
+    min-width: 145px;
+    color: #16e0e8;
+
+    font-size: 48px;
+    font-weight: 900;
+
+    text-shadow:
+        0 0 10px #16e0e8,
+        0 0 25px rgba(22,224,232,0.5);
+}
+
+/* TEXT */
+
+.stats-info {
+    flex: 1;
+    text-align: left;
+}
+
+.stats-info h2 {
+    color: white;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.stats-info p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* IKONY */
+
+.stats-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+}
+
+.stats-icon svg {
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: #16e0e8;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 8px #16e0e8);
+}
+
+/* SPODNY TEXT */
+
+.stats-bottom {
+    margin-top: 30px;
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+
+    #screen3 {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 35px;
+    }
+
+    .stats-card {
+        min-height: 105px;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .stats-number {
+        min-width: 85px;
+        font-size: 35px;
+    }
+
+    .stats-info h2 {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .stats-info p {
+        font-size: 11px;
+    }
+
+    .stats-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* OBRAZOVKA 4 */
+
+#screen4 {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #102b40 0%,
+            #050816 75%
+        );
+}
+
+.ai-content {
+    width: 100%;
+    max-width: 950px;
+    padding: 20px;
+    text-align: center;
+}
+
+.ai-small {
+    color: #16e0e8;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.ai-title {
+    color: white;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 20px rgba(22,224,232,0.5);
+}
+
+.ai-description {
+    color: #94a3b8;
     font-size: 16px;
-    margin-bottom: 35px;
-    line-height: 1.7;
+    line-height: 1.8;
+    margin-top: 20px;
 }
 
-.video-btn {
+/* GULA */
+
+.ai-orb-container {
+    width: 280px;
+    height: 280px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 35px auto;
+}
+
+/* SVETELNA AURA */
+
+.orb-glow {
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    border-radius: 50%;
+
+    background: #168cff;
+    filter: blur(65px);
+
+    opacity: 0.5;
+
+    animation: orbGlow 4s ease-in-out infinite;
+}
+
+/* HLAVNA GULA */
+
+.ai-orb {
+    position: relative;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 35% 28%,
+            #e0ffff 0%,
+            #7beaff 8%,
+            #268fff 25%,
+            #0750c9 48%,
+            #071a65 75%,
+            #02091e 100%
+        );
+
+    box-shadow:
+        inset -20px -20px 45px rgba(0,0,30,0.8),
+        inset 10px 10px 30px rgba(255,255,255,0.35),
+        0 0 30px #087cff,
+        0 0 70px rgba(0,130,255,0.5);
+
+    animation: orbFloat 4s ease-in-out infinite;
+}
+
+/* LESK NA GULI */
+
+.orb-shine {
+    position: absolute;
+
+    top: 12%;
+    left: 18%;
+
+    width: 45%;
+    height: 25%;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.45);
+    filter: blur(18px);
+
+    transform: rotate(-35deg);
+}
+
+/* VLNENIE */
+
+.orb-wave {
+    position: absolute;
+
+    width: 160%;
+    height: 160%;
+
+    left: -30%;
+    top: 35%;
+
+    border: 2px solid rgba(120,225,255,0.4);
+    border-radius: 43%;
+
+    animation: waveRotate 7s linear infinite;
+}
+
+.wave-two {
+    border-color: rgba(255,255,255,0.2);
+    animation-duration: 10s;
+    animation-direction: reverse;
+}
+
+/* ANIMACIE */
+
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-12px) scale(1.04);
+    }
+}
+
+@keyframes orbGlow {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes waveRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TEXT POD GULOU */
+
+.ai-subtitle {
+    color: #16e0e8;
+    font-size: 17px;
+    letter-spacing: 4px;
+
+    text-shadow: 0 0 12px #16e0e8;
+}
+
+.ai-bottom {
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+/* TLACIDLO */
+
+.ai-button {
+    margin-top: 25px;
+
+    padding: 16px 35px;
+
+    background: rgba(22,224,232,0.08);
+
+    border: 1px solid #16e0e8;
+    border-radius: 10px;
+
+    color: #16e0e8;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ai-button:hover {
+    background: #16e0e8;
+    color: #050816;
+    box-shadow: 0 0 25px #16e0e8;
+}
+
+/* AKTIVNY ASISTENT */
+
+#screen4.assistant-active .ai-orb {
+    animation: orbFloat 1.5s ease-in-out infinite;
+}
+
+#screen4.assistant-active .orb-glow {
+    opacity: 0.9;
+    animation: orbGlow 1.5s ease-in-out infinite;
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+
+    #screen4 {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 35px;
+    }
+
+    .ai-title {
+        font-size: 30px;
+    }
+
+    .ai-description {
+        font-size: 13px;
+    }
+
+    .ai-orb-container {
+        width: 230px;
+        height: 230px;
+    }
+
+    .ai-orb {
+        width: 155px;
+        height: 155px;
+    }
+
+    .orb-glow {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+/* OBRAZOVKA 5 */
+
+#screen5 {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #102b40 0%,
+            #050816 75%
+        );
+}
+
+.convince-content {
+    width: 100%;
+    max-width: 950px;
+    padding: 20px;
+    text-align: center;
+}
+
+.convince-small {
+    color: #16e0e8;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.convince-title {
+    color: white;
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 25px rgba(22,224,232,0.35);
+}
+
+.convince-subtitle {
+    color: #16e0e8;
+    font-size: clamp(23px, 4vw, 38px);
+    letter-spacing: 3px;
+    margin-top: 15px;
+
+    text-shadow: 0 0 15px #16e0e8;
+}
+
+.convince-description {
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+/* VIDEO BUTTON */
+
+.video-button {
+    margin-top: 55px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 19px 35px;
-    border: 1px solid #a78bfa;
-    border-radius: 14px;
-    background: linear-gradient(90deg, #7c3aed, #2563eb);
-    color: white;
+    gap: 18px;
+
+    padding: 20px 38px;
+
+    background: rgba(22,224,232,0.08);
+
+    border: 1px solid #16e0e8;
+    border-radius: 12px;
+
+    color: #16e0e8;
+
     font-size: 14px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
+
     cursor: pointer;
-    box-shadow: 0 0 35px #7c3aed55;
-    transition: .3s;
+    transition: 0.3s;
 }
 
-.video-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 50px #7c3aed99;
+.video-button:hover {
+    background: #16e0e8;
+    color: #050816;
+
+    box-shadow:
+        0 0 20px #16e0e8,
+        0 0 50px rgba(22,224,232,0.3);
+
+    transform: scale(1.05);
 }
 
-/* VIDEO OKNO */
+.play-icon {
+    font-size: 20px;
+}
+
+/* SPODNY TEXT */
+
+.convince-bottom {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 55px;
+}
+
+/* VIDEO MODAL */
 
 .video-modal {
     position: fixed;
     inset: 0;
-    z-index: 999;
+
     display: none;
     align-items: center;
     justify-content: center;
+
     padding: 20px;
-    background: rgba(0,0,0,.88);
-    backdrop-filter: blur(12px);
+
+    background: rgba(0,0,10,0.9);
+    backdrop-filter: blur(15px);
+
+    z-index: 2000;
 }
 
 .video-modal.active {
     display: flex;
 }
 
-.video-window {
+/* OKNO VIDEA */
+
+.video-modal-content {
     position: relative;
+
     width: 100%;
-    max-width: 850px;
-    background: #111827;
-    border: 1px solid #7044c7;
-    border-radius: 18px;
+    max-width: 900px;
+
     padding: 12px;
-    box-shadow: 0 0 60px #7c3aed44;
+
+    background: #081426;
+
+    border: 1px solid #16e0e8;
+    border-radius: 16px;
+
+    box-shadow: 0 0 40px rgba(22,224,232,0.25);
+
+    animation: videoAppear 0.4s ease;
 }
 
-.video-window video {
+.video-modal-content video {
     display: block;
+
     width: 100%;
     max-height: 75vh;
-    border-radius: 12px;
+
+    border-radius: 10px;
+    background: black;
 }
+
+/* ZATVARACIE TLACIDLO */
 
 .close-video {
     position: absolute;
+
     top: -18px;
-    right: -15px;
+    right: -18px;
+
     width: 42px;
     height: 42px;
-    border: 1px solid #a78bfa;
+
     border-radius: 50%;
-    background: #17132c;
-    color: white;
+    border: 1px solid #16e0e8;
+
+    background: #050816;
+    color: #16e0e8;
+
     font-size: 28px;
+
     cursor: pointer;
     z-index: 5;
+
+    transition: 0.3s;
 }
 
-@media(max-width:600px) {
-    .final-content h2 {
-        font-size: 38px;
-    }
-
-    .final-content h3 {
-        font-size: 21px;
-    }
-
-    .final-content p {
-        font-size: 14px;
-    }
-
-    .video-btn {
-        padding: 17px 25px;
-    }
+.close-video:hover {
+    background: #16e0e8;
+    color: #050816;
 }
 
-/* REGISTRACNE OKNO */
+/* ANIMACIA */
 
-.join-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-
-    display: none;
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-    background: rgba(0,0,0,.78);
-    backdrop-filter: blur(12px);
-}
-
-.join-modal.active {
-    display: flex;
-    animation: modalFade .35s ease;
-}
-
-.join-box {
-    position: relative;
-    width: 100%;
-    max-width: 470px;
-
-    padding: 45px 35px;
-    text-align: center;
-
-    background: linear-gradient(
-        145deg,
-        #1c1735,
-        #101827
-    );
-
-    border: 1px solid #7044c7;
-    border-radius: 24px;
-
-    box-shadow: 0 0 60px #7c3aed33;
-}
-
-.join-close {
-    position: absolute;
-    top: 15px;
-    right: 18px;
-
-    background: none;
-    border: none;
-    color: #aaa;
-    font-size: 30px;
-    cursor: pointer;
-}
-
-.join-icon {
-    color: #a78bfa;
-    margin-bottom: 20px;
-}
-
-.join-icon svg {
-    width: 48px;
-    height: 48px;
-}
-
-.join-tag {
-    color: #c4b5fd;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.join-box h2 {
-    font-size: 29px;
-    margin: 20px 0;
-    line-height: 1.3;
-}
-
-.join-box p {
-    color: #aaa;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 28px;
-}
-
-.join-btn {
-    display: block;
-    padding: 17px;
-    border-radius: 12px;
-
-    background: linear-gradient(
-        90deg,
-        #7c3aed,
-        #2563eb
-    );
-
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.join-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px #7c3aed55;
-}
-
-.join-later {
-    margin-top: 20px;
-    background: none;
-    border: none;
-    color: #888;
-    cursor: pointer;
-    font-size: 13px;
-}
-
-.join-later:hover {
-    color: white;
-}
-
-@keyframes modalFade {
+@keyframes videoAppear {
     from {
         opacity: 0;
-        transform: scale(.96);
+        transform: scale(0.85);
     }
 
     to {
@@ -1033,532 +1558,854 @@ section {
     }
 }
 
-@media(max-width:500px) {
-    .join-box {
-        padding: 40px 23px;
+/* MOBIL */
+
+@media (max-width: 600px) {
+
+    #screen5 {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 35px;
     }
 
-    .join-box h2 {
-        font-size: 25px;
+    .convince-description {
+        font-size: 14px;
+    }
+
+    .video-button {
+        padding: 17px 25px;
+        font-size: 12px;
+    }
+
+    .close-video {
+        right: -5px;
+        top: -18px;
     }
 }
-/* JOIN BUTTON V NAVBARE */
 
-.nav-join {
-    padding: 11px 20px;
-    margin-left: 35px !important;
+/* OBRAZOVKA 6 */
 
-    border: 1px solid #8b5cf6;
-    border-radius: 30px;
+#screen6 {
+    position: relative;
+    overflow: hidden;
 
-    color: white !important;
-    background: linear-gradient(
-        100deg,
-        #7c3aed,
-        #4f46e5
-    );
+    background:
+        radial-gradient(
+            ellipse at center,
+            #102b40 0%,
+            #050816 75%
+        );
+}
 
-    font-size: 12px;
+.faq-content {
+    width: 100%;
+    max-width: 850px;
+    padding: 20px;
+    text-align: center;
+}
+
+.faq-small {
+    color: #16e0e8;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.faq-title {
+    color: white;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.faq-subtitle {
+    color: #16e0e8;
+    font-size: clamp(21px, 3vw, 32px);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-shadow: 0 0 15px #16e0e8;
+}
+
+.faq-description {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-top: 18px;
+    margin-bottom: 35px;
+}
+
+/* ZOZNAM OTAZOK */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    text-align: left;
+}
+
+/* JEDNOTLIVA OTAZKA */
+
+.faq-item {
+    background: rgba(16,29,50,0.8);
+
+    border: 1px solid rgba(22,224,232,0.3);
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+
+.faq-item.active {
+    border-color: #16e0e8;
+    box-shadow: 0 0 20px rgba(22,224,232,0.12);
+}
+
+/* TLACIDLO OTAZKY */
+
+.faq-question {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    background: transparent;
+    border: none;
+
+    color: white;
+    font-size: 15px;
     font-weight: bold;
-    letter-spacing: 1px;
+    text-align: left;
 
-    transition: .3s;
+    cursor: pointer;
 }
 
-.nav-join span {
-    margin-left: 5px;
+/* PLUS */
+
+.faq-icon {
+    color: #16e0e8;
+    font-size: 25px;
+    flex-shrink: 0;
+
+    transition: transform 0.3s;
 }
 
-.nav-join:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 25px #8b5cf677;
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
 }
-</style>
+
+/* ODPOVED */
+
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    padding: 0 25px;
+
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+
+    max-height: 0;
+    overflow: hidden;
+
+    transition:
+        max-height 0.4s ease,
+        padding 0.4s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 180px;
+    padding: 0 25px 22px;
+}
+
+/* SPODNY TEXT */
+
+.faq-bottom {
+    margin-top: 35px;
+
+    color: #16e0e8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HOVER */
+
+.faq-item:hover {
+    border-color: #16e0e8;
+    box-shadow: 0 0 18px rgba(22,224,232,0.12);
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+
+    #screen6 {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 35px;
+    }
+
+    .faq-content {
+        padding: 15px;
+    }
+
+    .faq-question {
+        padding: 18px 15px;
+        font-size: 13px;
+    }
+
+    .faq-answer {
+        font-size: 13px;
+    }
+
+    .faq-subtitle {
+        font-size: 21px;
+    }
+
+    .faq-description {
+        font-size: 13px;
+    }
+}
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">NOVA.</div>
-
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-    <nav id="nav">
-    <a href="#home">Domov</a>
-    <a href="#sluzby">Vzdelávanie</a>
-    <a href="#onas">O nás</a>
-    <a href="#kontakt">Video</a>
-
-    <a href="login.html" class="nav-join">
-        PRIDAJ SA K NÁM <span>↗</span>
-    </a>
-</nav>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-
-    <video autoplay muted loop playsinline>
-        <source src="video.mp4" type="video/mp4">
-    </video>
-
-    <div class="hero-content">
-        <div class="cube-scene">
-            <div class="cube" id="cube">
-
-                <div class="cube-face cube-front">
-                    KREATIVITA
-                </div>
-
-                <div class="cube-face cube-back">
-                    INOVÁCIA
-                </div>
-
-                <div class="cube-face cube-right">
-                    BUDÚCNOSŤ
-                </div>
-
-                <div class="cube-face cube-left">
-                    VÍZIA
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-<div class="scroll-hint" id="scrollHint">
-    <span>PRE VIAC INFO SCROLLUJ NADOL</span>
-    <div class="scroll-arrow">↓</div>
-</div>
-
-</section>
-
-<section id="sluzby">
-
-    <h2 class="section-title reveal">
-        NAUČ SA <span class="gradient">S NAMI.</span>
-    </h2>
-
-    <p class="section-desc reveal">
-        Vyber si svoju cestu za vzdelaním.
-    </p>
-
-    <div class="cards">
-
-        <!-- MATURITA -->
-        <div class="flip-card" onclick="flipCard(this)">
-
-            <div class="flip-inner">
-
-                <div class="flip-front">
-
-                    <div class="card-icon">
-                        <!-- Maturitná mašlička -->
-                        <svg viewBox="0 0 100 100">
-                            <path d="M47 48 C25 20 8 28 15 50 C20 67 36 62 47 52"/>
-                            <path d="M53 48 C75 20 92 28 85 50 C80 67 64 62 53 52"/>
-                            <circle cx="50" cy="50" r="8"/>
-                            <path d="M46 57 L35 83 L48 76 L53 87 L55 57"/>
-                        </svg>
-                    </div>
-
-                    <h3>MATURITA</h3>
-                    <span>Objav maturitné témy →</span>
-
-                </div>
-
-                <div class="flip-back">
-
-                    <h3>Maturita</h3>
-
-                    <ul>
-                        <li>Slovenský jazyk</li>
-                        <li>Literatúra</li>
-                        <li>Anglický jazyk</li>
-                        <li>Matematika</li>
-                        <li>Odborné predmety</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- PRIJÍMAČKY -->
-        <div class="flip-card" onclick="flipCard(this)">
-
-            <div class="flip-inner">
-
-                <div class="flip-front">
-
-                    <div class="card-icon">
-                        <svg viewBox="0 0 100 100">
-                            <rect x="22" y="12" width="56" height="76" rx="7"/>
-                            <path d="M36 32 H64"/>
-                            <path d="M36 47 H64"/>
-                            <path d="M36 62 H48"/>
-                            <path d="M55 62 L60 67 L70 55"/>
-                        </svg>
-                    </div>
-
-                    <h3>PRIJÍMAČKY</h3>
-                    <span>Priprav sa na testy →</span>
-
-                </div>
-
-                <div class="flip-back">
-
-                    <h3>Prijímačky</h3>
-
-                    <ul>
-                        <li>Slovenský jazyk</li>
-                        <li>Matematika</li>
-                        <li>Logické úlohy</li>
-                        <li>Všeobecný prehľad</li>
-                        <li>Modelové testy</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- VYSOKÁ ŠKOLA -->
-        <div class="flip-card" onclick="flipCard(this)">
-
-            <div class="flip-inner">
-
-                <div class="flip-front">
-
-                    <div class="card-icon">
-                        <svg viewBox="0 0 100 100">
-                            <path d="M10 35 L50 15 L90 35 L50 55 Z"/>
-                            <path d="M25 43 V67 Q50 85 75 67 V43"/>
-                            <path d="M90 35 V65"/>
-                            <circle cx="90" cy="69" r="4"/>
-                        </svg>
-                    </div>
-
-                    <h3>VYSOKÁ ŠKOLA</h3>
-                    <span>Priprav sa na univerzitu →</span>
-
-                </div>
-
-                <div class="flip-back">
-
-                    <h3>Vysoká škola</h3>
-
-                    <ul>
-                        <li>Príprava na prijímačky</li>
-                        <li>Študijné odbory</li>
-                        <li>Univerzity</li>
-                        <li>Študijné materiály</li>
-                        <li>Tipy na štúdium</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="about" id="onas">
-
-    <div class="stats-heading reveal">
-        <span class="stats-tag">NOVA V ČÍSLACH</span>
-        <h2 class="section-title">
-            VŠETKO PRE TVOJ <span class="gradient">ÚSPECH.</span>
-        </h2>
-        <p class="section-desc">
-            Všetko potrebné pre tvoju cestu za vzdelaním.
-        </p>
-    </div>
-
-    <div class="stats-container">
-
-        <!-- TESTY -->
-        <div class="stat-card reveal">
-            <div class="stat-icon">
-                <i data-lucide="file-check"></i>
-            </div>
-
-            <div class="stat-info">
-                <div class="stat-number" data-target="150">0</div>
-                <h3>Precvičovacích testov</h3>
-                <p>Otestuj svoje vedomosti a priprav sa na skúšky.</p>
-            </div>
-
-            <div class="stat-decoration">01</div>
-        </div>
-
-        <!-- POZNÁMKY -->
-        <div class="stat-card reveal">
-            <div class="stat-icon">
-                <i data-lucide="book-open"></i>
-            </div>
-
-            <div class="stat-info">
-                <div class="stat-number" data-target="300">0</div>
-                <h3>Učebných poznámok</h3>
-                <p>Prehľadné materiály na učenie a opakovanie.</p>
-            </div>
-
-            <div class="stat-decoration">02</div>
-        </div>
-
-        <!-- DOSTUPNOSŤ -->
-        <div class="stat-card reveal">
-            <div class="stat-icon">
-                <i data-lucide="clock"></i>
-            </div>
-
-            <div class="stat-info">
-                <div class="stat-number">24/7</div>
-                <h3>Prístup k učeniu</h3>
-                <p>Uč sa vlastným tempom a kedykoľvek potrebuješ.</p>
-            </div>
-
-            <div class="stat-decoration">03</div>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="final-screen" id="kontakt">
-
-    <div class="final-content reveal">
-
-        <span class="final-tag">TVOJA CESTA ZAČÍNA TU</span>
-
-        <h2>
-            EŠTE STÁLE <span class="gradient">VÁHAŠ?</span>
-        </h2>
-
-        <h3>TOTO VIDEO ŤA PRESVEDČÍ.</h3>
-
-        <p>
-            Pozri sa, čo všetko môžeš s NOVA dosiahnuť.
-        </p>
-
-        <button class="video-btn" onclick="openVideo()">
-            <i data-lucide="play"></i>
-            POZRIEŤ VIDEO
+    
+<nav class="navbar">
+
+    <div class="nav-left">
+        <button class="hamburger" onclick="toggleMenu()">
+            ☰
         </button>
 
+        <a href="#screen6" class="join-button">
+            Pridať sa
+        </a>
     </div>
 
-    <div class="video-modal" id="videoModal">
+    <div class="nav-right">
+        <a href="#screen1" class="logo">
+            MOJE LOGO
+        </a>
+    </div>
 
-        <div class="video-window">
+</nav>
 
-            <button class="close-video" onclick="closeVideo()">
-                ×
-            </button>
+<!-- BOČNÉ MENU -->
+<div class="side-menu" id="sideMenu">
+    <a href="#screen1" onclick="toggleMenu()">Domov</a>
+    <a href="#screen2" onclick="toggleMenu()">O nás</a>
+    <a href="#screen3" onclick="toggleMenu()">Služby</a>
+    <a href="#screen4" onclick="toggleMenu()">Galéria</a>
+    <a href="#screen5" onclick="toggleMenu()">Kontakt</a>
+    <a href="#screen6" onclick="toggleMenu()">Pridať sa</a>
+</div>
 
-            <video id="promoVideo" controls playsinline>
-                <source src="promo.mp4" type="video/mp4">
-            </video>
+    <!-- OBRAZOVKA 1 -->
 
+<section id="screen1">
+
+    <!-- VIDEO POZADIE -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="video/pozadie.mp4" type="video/mp4">
+    </video>
+
+    <!-- TMAVY FILTER -->
+    <div class="video-overlay"></div>
+
+    <!-- HLAVNY OBSAH -->
+    <div class="hero-content">
+        <div class="word-window">
+            <div class="word-slider">
+                <span>BUDÚCNOSŤ</span>
+                <span>INOVÁCIA</span>
+                <span>TECHNOLÓGIE</span>
+                <span>KREATIVITA</span>
+                <span>BUDÚCNOSŤ</span>
+            </div>
         </div>
+    </div>
+    <!-- SIPKA DOLE -->
+    <div class="scroll-indicator" id="scrollIndicator"
+         onclick="document.getElementById('screen2').scrollIntoView({behavior:'smooth'})">
+
+        <span>SCROLL TO EXPLORE</span>
+
+        <div class="scroll-arrow">↓</div>
 
     </div>
 
 </section>
 
-<!-- REGISTRACNE OKNO -->
+    <!-- OBRAZOVKA 2 -->
+    
+<section id="screen2">
 
-<div class="join-modal" id="joinModal">
+    <div class="learning-content">
 
-    <div class="join-box">
+        <p class="learning-small">YOUR FUTURE STARTS HERE</p>
 
-        <button class="join-close" onclick="closeJoin()">
+        <h1 class="learning-title">NAUČ SA S NAMI</h1>
+
+        <div class="learning-line"></div>
+
+        
+<div class="learning-cards">
+
+    <!-- MATURITA -->
+    <div class="learning-card" onclick="flipCard(this)"
+         role="button" tabindex="0" aria-pressed="false"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+
+        <div class="card-inner">
+
+            <div class="card-front">
+                <svg viewBox="0 0 64 64" class="card-icon">
+                    <path d="M32 29 C18 10 5 15 13 29 C19 39 28 37 32 32 C36 37 45 39 51 29 C59 15 46 10 32 29Z"/>
+                    <path d="M32 29 V48 M25 43 L32 49 L39 43"/>
+                </svg>
+                <h2>MATURITA</h2>
+                <span class="card-hint">KLIKNI PRE VIAC ↓</span>
+            </div>
+
+            <div class="card-back">
+                <h2>PREDMETY</h2>
+                <div class="topic-line"></div>
+                <ul>
+                    <li>Slovenský jazyk</li>
+                    <li>Matematika</li>
+                    <li>Anglický jazyk</li>
+                    <li>Biológia</li>
+                    <li>Chémia</li>
+                    <li>Dejepis</li>
+
+                </ul>
+                <span class="card-hint">KLIKNI PRE SPÄŤ ↻</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- PRIJÍMAČKY -->
+    <div class="learning-card" onclick="flipCard(this)"
+         role="button" tabindex="0" aria-pressed="false"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+
+        <div class="card-inner">
+
+            <div class="card-front">
+                <svg viewBox="0 0 64 64" class="card-icon">
+                    <rect x="13" y="12" width="38" height="42" rx="4"/>
+                    <path d="M22 24 H42 M22 32 H42 M22 40 H36"/>
+                    <path d="M25 7 H39"/>
+                </svg>
+                <h2>PRIJÍMAČKY</h2>
+                <span class="card-hint">KLIKNI PRE VIAC ↓</span>
+            </div>
+
+            <div class="card-back">
+                <h2>PRIJÍMAČKY</h2>
+                <div class="topic-line"></div>
+                <ul>
+                    <li>Matematika</li>
+                    <li>Slovenský jazyk</li>
+                    <li>Logické myslenie</li>
+                    <li>Všeobecný prehľad</li>
+                </ul>
+                <span class="card-hint">KLIKNI PRE SPÄŤ ↻</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- VYSOKÁ ŠKOLA -->
+    <div class="learning-card" onclick="flipCard(this)"
+         role="button" tabindex="0" aria-pressed="false"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this)}">
+
+        <div class="card-inner">
+
+            <div class="card-front">
+                <svg viewBox="0 0 64 64" class="card-icon">
+                    <path d="M7 25 L32 12 L57 25 L32 38 Z"/>
+                    <path d="M17 31 V43 Q32 54 47 43 V31 M57 25 V42"/>
+                    <path d="M53 44 L57 49 L61 44"/>
+                </svg>
+                <h2>VYSOKÁ ŠKOLA</h2>
+                <span class="card-hint">KLIKNI PRE VIAC ↓</span>
+            </div>
+
+            <div class="card-back">
+                <h2>VYSOKÁ ŠKOLA</h2>
+                <div class="topic-line"></div>
+                <ul>
+                    <li>Vysokoškolská matematika</li>
+                    <li>Odborné predmety</li>
+                    <li>Akademická príprava</li>
+                </ul>
+                <span class="card-hint">KLIKNI PRE SPÄŤ ↻</span>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+        <p class="learning-bottom">
+            PRIPRAV SA NA SVOJU BUDÚCNOSŤ
+        </p>
+
+    </div>
+
+</section>
+    <!-- OBRAZOVKA 3 -->
+    
+<section id="screen3">
+
+    <div class="stats-content">
+
+        <p class="stats-small">OUR RESOURCES</p>
+
+        <h1 class="stats-title">ČO MÁME</h1>
+
+        <div class="stats-line"></div>
+
+        <div class="stats-list">
+
+            <!-- TESTY -->
+            <div class="stats-card">
+                <div class="stats-number">
+                    <span class="counter" data-target="200">0</span>+
+                </div>
+                <div class="stats-info">
+                    <h2>TESTOV</h2>
+                    <p>Precvičuj si svoje vedomosti</p>
+                </div>
+                <div class="stats-icon">
+                    <svg viewBox="0 0 64 64">
+                        <rect x="12" y="8" width="40" height="48" rx="5"/>
+                        <path d="M22 22 L27 27 L36 17"/>
+                        <path d="M22 37 H42 M22 45 H38"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- KARTICKY -->
+            <div class="stats-card">
+                <div class="stats-number">
+                    <span class="counter" data-target="250">0</span>+
+                </div>
+                <div class="stats-info">
+                    <h2>UČEBNÝCH KARTIČIEK</h2>
+                    <p>Uč sa efektívnejšie a rýchlejšie</p>
+                </div>
+                <div class="stats-icon">
+                    <svg viewBox="0 0 64 64">
+                        <rect x="12" y="15" width="34" height="39" rx="4"/>
+                        <path d="M20 24 H38 M20 32 H38"/>
+                        <path d="M20 40 H32"/>
+                        <path d="M20 10 H49 Q53 10 53 15 V47"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- FUNKCIE -->
+            <div class="stats-card">
+                <div class="stats-number">
+                    <span class="counter" data-target="20">0</span>+
+                </div>
+                <div class="stats-info">
+                    <h2>UČEBNÝCH FUNKCIÍ</h2>
+                    <p>Všetko potrebné na jednom mieste</p>
+                </div>
+                <div class="stats-icon">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="22"/>
+                        <path d="M32 18 V32 L43 39"/>
+                        <path d="M23 7 H41"/>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="stats-bottom">
+            VŠETKO PRE TVOJU PRÍPRAVU
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- OBRAZOVKA 4 -->
+    
+<section id="screen4">
+
+    <div class="ai-content">
+
+        <p class="ai-small">AI LEARNING ASSISTANT</p>
+
+        <h1 class="ai-title">VYSVETLENIE UČIVA</h1>
+
+        <p class="ai-description">
+            Spoznaj svojho osobného AI asistenta.
+            Uč sa jednoduchšie, rýchlejšie a vlastným tempom.
+        </p>
+
+        <!-- MODRA AI GULA -->
+
+        <div class="ai-orb-container">
+
+            <div class="orb-glow"></div>
+
+            <div class="ai-orb">
+                <div class="orb-shine"></div>
+                <div class="orb-wave"></div>
+                <div class="orb-wave wave-two"></div>
+            </div>
+
+        </div>
+
+        <h2 class="ai-subtitle" id="aiStatus">
+            TVOJ AI ASISTENT
+        </h2>
+
+        <p class="ai-bottom">
+            MÁŠ OTÁZKU? SME TU PRE TEBA.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- OBRAZOVKA 5 -->
+   
+<section id="screen5">
+
+    <div class="convince-content">
+
+        <p class="convince-small">YOUR FUTURE STARTS HERE</p>
+
+        <h1 class="convince-title">
+            EŠTE STÁLE VÁHAŠ?
+        </h1>
+
+        <h2 class="convince-subtitle">
+            TOTO ŤA PRESVEDČÍ.
+        </h2>
+
+        <p class="convince-description">
+            Pozri sa, čo všetko môžeš dosiahnuť
+            s našou vzdelávacou platformou.
+        </p>
+
+        <!-- VIDEO BUTTON -->
+
+        <button class="video-button" onclick="openVideo()">
+
+            <span class="play-icon">▶</span>
+
+            <span>SPUSTIŤ VIDEO</span>
+
+        </button>
+
+        <p class="convince-bottom">
+            TVOJA BUDÚCNOSŤ ZAČÍNA PRÁVE TERAZ.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- VIDEO POPUP -->
+
+<div class="video-modal" id="videoModal"
+     onclick="closeVideoOutside(event)">
+
+    <div class="video-modal-content">
+
+        <button class="close-video" onclick="closeVideo()">
             ×
         </button>
 
-        <div class="join-icon">
-            <i data-lucide="graduation-cap"></i>
-        </div>
-
-        <span class="join-tag">STAŇ SA SÚČASŤOU NOVA</span>
-
-        <h2>
-            TVOJA CESTA ZAČÍNA <span class="gradient">TU.</span>
-        </h2>
-
-        <p>
-            Pridaj sa k nám a získaj prístup k testom,
-            poznámkam a materiálom, ktoré ti pomôžu
-            dosiahnuť tvoje ciele.
-        </p>
-
-        <a href="login.html" class="join-btn">
-            PRIDAŤ SA K NÁM →
-        </a>
-
-        <button class="join-later" onclick="closeJoin()">
-            Možno neskôr
-        </button>
+        <video id="presentationVideo" controls playsinline>
+            <source src="video/prezentacia.mp4" type="video/mp4">
+            Tvoj prehliadač nepodporuje prehrávanie videa.
+        </video>
 
     </div>
 
 </div>
-</main>
 
-<footer>
-    © 2026 NOVA. Všetky práva vyhradené.
-</footer>
-<script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- OBRAZOVKA 6 -->
+    
+<section id="screen6">
+
+    <div class="faq-content">
+
+        <p class="faq-small">FAQ / HELP CENTER</p>
+
+        <h1 class="faq-title">MÁŠ OTÁZKY?</h1>
+
+        <h2 class="faq-subtitle">MY MÁME ODPOVEDE.</h2>
+
+        <p class="faq-description">
+            Všetko, čo potrebuješ vedieť o našej platforme.
+        </p>
+
+        <div class="faq-list">
+
+            <!-- OTÁZKA 1 -->
+            <div class="faq-item">
+
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Čo všetko platforma ponúka?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Platforma ponúka testy, učebné kartičky,
+                    vzdelávacie funkcie a AI asistenta
+                    na vysvetľovanie učiva.
+                </div>
+
+            </div>
+
+            <!-- OTÁZKA 2 -->
+            <div class="faq-item">
+
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Je platforma vhodná na prípravu na maturitu?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Áno! Môžeš si precvičovať učivo,
+                    opakovať témy a pripravovať sa
+                    na maturitné skúšky.
+                </div>
+
+            </div>
+
+            <!-- OTÁZKA 3 -->
+            <div class="faq-item">
+
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Ako funguje AI asistent?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    AI asistent ti pomáha vysvetliť učivo,
+                    odpovedá na otázky a pomáha ti
+                    lepšie pochopiť náročné témy.
+                </div>
+
+            </div>
+
+            <!-- OTÁZKA 4 -->
+            <div class="faq-item">
+
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Môžem platformu používať aj na prijímačky?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Áno, platforma je určená aj na
+                    precvičovanie vedomostí a prípravu
+                    na prijímacie skúšky.
+                </div>
+
+            </div>
+
+            <!-- OTÁZKA 5 -->
+            <div class="faq-item">
+
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Musím sa registrovať?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    Informácie o registrácii a dostupnosti
+                    jednotlivých funkcií nájdeš v sekcii
+                    Pridať sa.
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="faq-bottom">
+            STÁLE MÁŠ OTÁZKY? SME TU PRE TEBA.
+        </p>
+
+    </div>
+
+</section>
 <script>
+
 function toggleMenu() {
-    document.getElementById("nav").classList.toggle("active");
-}
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, { threshold: 0.15 });
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-document.querySelectorAll("nav a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("nav").classList.remove("active");
-    });
-});
-
-const cube = document.getElementById("cube");
-
-let index = 0;
-
-const speed = 2500;
-
-function rotateCube() {
-    index++;
-
-    cube.style.transform =
-        `rotateX(${-index * 90}deg)`;
-}
-setInterval(rotateCube, speed);
-
-const scrollHint = document.getElementById("scrollHint");
-
-if (window.scrollY > 10) {
-    scrollHint.classList.add("hidden");
-} else {
-    const hintTimer = setTimeout(() => {
-        scrollHint.classList.add("hidden");
-    }, 10000);
-
-    window.addEventListener("scroll", () => {
-        scrollHint.classList.add("hidden");
-        clearTimeout(hintTimer);
-    }, { once: true });
+    document.getElementById("sideMenu")
+        .classList.toggle("active");
 }
 
 function flipCard(card) {
 
-    // Na mobile prepínať kartičku ťuknutím
-    if (window.matchMedia("(hover: none)").matches) {
-        card.classList.toggle("flipped");
+    // Zrus predchadzajuci casovac
+    clearTimeout(card.flipTimer);
+
+    // Ak je karticka otvorena, zatvor ju
+    if (card.classList.contains("is-flipped")) {
+        card.classList.remove("is-flipped");
+        card.setAttribute("aria-pressed", "false");
+        return;
     }
+
+    // Otoc karticku
+    card.classList.add("is-flipped");
+    card.setAttribute("aria-pressed", "true");
+
+    // Automaticke otocenie po 5 sekundach
+    card.flipTimer = setTimeout(() => {
+        card.classList.remove("is-flipped");
+        card.setAttribute("aria-pressed", "false");
+    }, 3000);
 
 }
 
-/* LUCIDE IKONY */
-lucide.createIcons();
+/* ANIMACIA CISIEL */
 
-/* ANIMOVANÉ ČÍSLA */
-const statNumbers = document.querySelectorAll(
-    ".stat-number[data-target]"
-);
+function animateCounters() {
 
-const statsObserver = new IntersectionObserver(entries => {
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+
+        const target = Number(counter.dataset.target);
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            // Plynule spomalenie na konci
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            const value = Math.floor(target * eased);
+
+            counter.textContent = value;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target;
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+
+    });
+}
+
+/* SPUSTENIE PRI SCROLLOVANI */
+
+const statsObserver = new IntersectionObserver((entries) => {
 
     entries.forEach(entry => {
 
         if (entry.isIntersecting) {
 
-            const element = entry.target;
-            const target = Number(element.dataset.target);
-            const duration = 1800;
-            const startTime = performance.now();
+            animateCounters();
 
-            function animateNumber(currentTime) {
+            statsObserver.unobserve(entry.target);
 
-                const progress = Math.min(
-                    (currentTime - startTime) / duration,
-                    1
-                );
-
-                const eased = 1 - Math.pow(1 - progress, 3);
-
-                element.textContent =
-                    Math.floor(target * eased) + "+";
-
-                if (progress < 1) {
-                    requestAnimationFrame(animateNumber);
-                }
-            }
-
-            requestAnimationFrame(animateNumber);
-
-            statsObserver.unobserve(element);
         }
 
     });
 
-}, { threshold: 0.5 });
-
-statNumbers.forEach(number => {
-    statsObserver.observe(number);
+}, {
+    threshold: 0.4
 });
 
-/* REGISTRACNE OKNO */
+statsObserver.observe(document.getElementById("screen3"));
 
-const joinModal = document.getElementById("joinModal");
+function openVideo() {
 
-let joinClosed = false;
+    const modal = document.getElementById("videoModal");
+    const video = document.getElementById("presentationVideo");
 
-// Automatické zobrazenie po 25 sekundách
-setTimeout(() => {
+    modal.classList.add("active");
 
-    if (!joinClosed) {
-        joinModal.classList.add("active");
-    }
-
-}, 25000);
-
-// Zatvorenie okna
-function closeJoin() {
-
-    joinModal.classList.remove("active");
-    joinClosed = true;
+    video.currentTime = 0;
+    video.play().catch(() => {
+        // Video sa da prehrat aj manualne.
+    });
 
 }
 
-// Kliknutie mimo okna
-joinModal.addEventListener("click", function(e) {
+function closeVideo() {
 
-    if (e.target === joinModal) {
-        closeJoin();
+    const modal = document.getElementById("videoModal");
+    const video = document.getElementById("presentationVideo");
+
+    video.pause();
+    video.currentTime = 0;
+
+    modal.classList.remove("active");
+
+}
+
+function closeVideoOutside(event) {
+
+    if (event.target.id === "videoModal") {
+        closeVideo();
+    }
+
+}
+
+// Zatvorenie klavesou ESC
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeVideo();
     }
 
 });
+
+function toggleFAQ(button) {
+
+    const currentItem = button.parentElement;
+
+    const allItems = document.querySelectorAll(".faq-item");
+
+    allItems.forEach(item => {
+
+        if (item !== currentItem) {
+            item.classList.remove("active");
+        }
+
+    });
+
+    currentItem.classList.toggle("active");
+}
 </script>
 </body>
 </html>
